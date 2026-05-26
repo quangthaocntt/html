@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Ngày Tiếng Nhật — N2 → N1 + Hội Thoại Tự Nhiên</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0d0e;
+  --bg2: #141416;
+  --bg3: #1a1a1d;
+  --bg4: #222226;
+  --border: #2a2a2e;
+  --border2: #383840;
+  --text: #e8e6df;
+  --muted: #888880;
+  --dim: #555550;
+  --accent: #c8a96e;
+  --accent2: #e8c87a;
+  --red: #e05c5c;
+  --green: #5cb88a;
+  --blue: #5c9ee0;
+  --purple: #9b7fe8;
+  --font-jp: 'Noto Serif JP', serif;
+  --font: 'Noto Sans JP', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+.hero {
+  padding: 80px 0 60px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '日本語';
+  position: absolute;
+  top: -20px; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-jp);
+  font-size: 200px;
+  color: #1c1c20;
+  white-space: nowrap;
+  user-select: none;
+  z-index: 0;
+  letter-spacing: -10px;
+}
+.hero-inner { position: relative; z-index: 1; }
+.hero-tag {
+  display: inline-block;
+  background: #1e1a10;
+  border: 1px solid #4a3a18;
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: var(--font-jp);
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.hero h1 span { color: var(--accent); }
+.hero-sub {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 500px;
+  margin: 0 auto 40px;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: var(--font-jp);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+  line-height: 1;
+}
+.stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13,13,14,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+}
+.nav-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  background: none;
+  border: none;
+  color: var(--dim);
+  font-family: var(--font);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+}
+.nav-btn:hover { color: var(--text); }
+.nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+.nav-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── LAYOUT ── */
+.main { max-width: 1000px; margin: 0 auto; padding: 0 24px 80px; }
+.section { display: none; padding-top: 48px; animation: fadeIn 0.3s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+
+/* ── SECTION HEADER ── */
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.section-num {
+  font-family: var(--font-jp);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+  opacity: 0.15;
+}
+.section-meta { flex: 1; }
+.section-days {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.section-title {
+  font-family: var(--font-jp);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.section-desc { font-size: 14px; color: var(--muted); max-width: 600px; }
+
+/* ── CARDS ── */
+.cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+@media (max-width: 700px) {
+  .cards-2, .cards-3 { grid-template-columns: 1fr; }
+}
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 20px;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--border2); }
+.card-tag {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.card-tag::before {
+  content: '';
+  display: inline-block;
+  width: 16px; height: 1px;
+  background: var(--accent);
+}
+.card h3 { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 10px; }
+.card p { font-size: 13px; color: var(--muted); line-height: 1.75; }
+.card ul { padding-left: 0; list-style: none; }
+.card ul li {
+  font-size: 13px; color: var(--muted);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.card ul li:last-child { border-bottom: none; }
+.card ul li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+
+/* ── HIGHLIGHT CARD ── */
+.card-highlight {
+  background: #15120a;
+  border-color: #3a2e10;
+}
+.card-highlight .card-tag { color: var(--accent2); }
+.card-highlight .card-tag::before { background: var(--accent2); }
+.card-highlight h3 { color: var(--accent2); }
+
+/* ── BLOCK — full width ── */
+.block {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+.block-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.block-header h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+.block-header .tag {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 2px;
+  font-weight: 400;
+}
+.block-body { padding: 20px; }
+.block-body p { font-size: 13px; color: var(--muted); line-height: 1.8; margin-bottom: 10px; }
+.block-body p:last-child { margin-bottom: 0; }
+
+/* ── SCHEDULE TABLE ── */
+.schedule {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.schedule th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+}
+.schedule td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.schedule tr:last-child td { border-bottom: none; }
+.schedule tr:hover td { background: var(--bg3); }
+.time-cell { color: var(--accent); font-weight: 500; white-space: nowrap; }
+.act-cell { color: var(--text); }
+.note-cell { color: var(--muted); }
+
+/* ── WEEK LIST ── */
+.week-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+@media (max-width: 600px) { .week-grid { grid-template-columns: 1fr; } }
+.week-item {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+  padding: 14px 16px;
+}
+.week-label { font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+.week-title { font-size: 14px; color: var(--text); font-weight: 500; margin-bottom: 4px; }
+.week-body { font-size: 12px; color: var(--muted); }
+
+/* ── MILESTONE ── */
+.milestones {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 20px;
+  margin-top: 24px;
+}
+.milestones h4 { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.milestone-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.milestone-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: #1e1a10;
+  border: 1px solid #4a3a18;
+  border-radius: 2px;
+  font-size: 12px;
+  color: var(--accent2);
+}
+.milestone-chip::before { content: '✓'; color: var(--green); }
+
+/* ── RESOURCES ── */
+.resource-group { margin-bottom: 28px; }
+.resource-group h4 {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.resource-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.resource-item {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 14px;
+  transition: border-color 0.2s;
+}
+.resource-item:hover { border-color: var(--border2); }
+.resource-name { font-size: 14px; color: var(--text); font-weight: 500; margin-bottom: 4px; }
+.resource-type { font-size: 11px; color: var(--accent); margin-bottom: 6px; }
+.resource-desc { font-size: 12px; color: var(--muted); }
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 32px 0;
+}
+.section-sub {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 14px;
+  margin-top: 32px;
+}
+
+/* ── TIPS ── */
+.tips { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+@media (max-width: 600px) { .tips { grid-template-columns: 1fr; } }
+.tip {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.tip-icon { font-size: 18px; flex-shrink: 0; }
+.tip-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.tip-text strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+/* ── PHASE INDICATOR ── */
+.phase-bar {
+  display: flex;
+  height: 4px;
+  gap: 3px;
+  margin-bottom: 40px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.phase-seg { height: 100%; border-radius: 2px; }
+
+/* ── TAGS ── */
+.tag-purple { background: #1e1830; color: var(--purple); border: 1px solid #3a2e60; }
+.tag-green { background: #0e1e15; color: var(--green); border: 1px solid #1a4030; }
+.tag-blue { background: #0e1520; color: var(--blue); border: 1px solid #1a3050; }
+.tag-red { background: #1e0e0e; color: var(--red); border: 1px solid #401a1a; }
+.tag-gold { background: #1e1a10; color: var(--accent2); border: 1px solid #4a3a18; }
+
+/* ── QUOTE ── */
+.jp-quote {
+  font-family: var(--font-jp);
+  font-size: 18px;
+  color: var(--accent);
+  padding: 16px 20px;
+  border-left: 3px solid var(--accent);
+  background: #15120a;
+  margin: 20px 0;
+  border-radius: 0 4px 4px 0;
+}
+.jp-quote-sub { font-size: 12px; color: var(--muted); margin-top: 4px; font-family: var(--font); }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--dim);
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Lộ trình học tiếng Nhật</div>
+    <h1>100 Ngày — <span>N2 → N1</span><br>+ Hội Thoại Tự Nhiên</h1>
+    <p class="hero-sub">Dành cho người đã có N2 nhưng lâu không học. Tập trung vào nói tự nhiên, nghe, đọc báo, và đạt trình độ N1.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">100</span><div class="stat-label">Ngày</div></div>
+      <div class="stat"><span class="stat-num">3–4h</span><div class="stat-label">Mỗi ngày</div></div>
+      <div class="stat"><span class="stat-num">N1</span><div class="stat-label">Mục tiêu</div></div>
+      <div class="stat"><span class="stat-num">話す</span><div class="stat-label">Focus chính</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="show('overview')">
+      <div class="nav-dot" style="background:#888"></div>Tổng quan
+    </button>
+    <button class="nav-btn" onclick="show('phase1')">
+      <div class="nav-dot" style="background:#9b7fe8"></div>Giai đoạn 1 · Ngày 1–30
+    </button>
+    <button class="nav-btn" onclick="show('phase2')">
+      <div class="nav-dot" style="background:#5cb88a"></div>Giai đoạn 2 · Ngày 31–60
+    </button>
+    <button class="nav-btn" onclick="show('phase3')">
+      <div class="nav-dot" style="background:#c8a96e"></div>Giai đoạn 3 · Ngày 61–80
+    </button>
+    <button class="nav-btn" onclick="show('phase4')">
+      <div class="nav-dot" style="background:#e05c5c"></div>Giai đoạn 4 · Ngày 81–100
+    </button>
+    <button class="nav-btn" onclick="show('daily')">
+      <div class="nav-dot" style="background:#5c9ee0"></div>Lịch hàng ngày
+    </button>
+    <button class="nav-btn" onclick="show('resources')">
+      <div class="nav-dot" style="background:#888"></div>Tài nguyên
+    </button>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ══════════════════════════════════════════
+     OVERVIEW
+══════════════════════════════════════════ -->
+<div id="overview" class="section active">
+  <div class="section-header">
+    <div class="section-num">概</div>
+    <div class="section-meta">
+      <div class="section-days">Tổng quan · 100 ngày</div>
+      <div class="section-title">Bức tranh toàn cảnh</div>
+      <div class="section-desc">Hiểu rõ lộ trình trước khi bắt đầu — tại sao học theo cách này, và kỳ vọng gì sau 100 ngày.</div>
+    </div>
+  </div>
+
+  <div class="phase-bar">
+    <div class="phase-seg" style="flex:3; background:#9b7fe8;"></div>
+    <div class="phase-seg" style="flex:3; background:#5cb88a;"></div>
+    <div class="phase-seg" style="flex:2; background:#c8a96e;"></div>
+    <div class="phase-seg" style="flex:2; background:#e05c5c;"></div>
+  </div>
+
+  <p class="section-sub">4 giai đoạn</p>
+  <div class="cards-2">
+    <div class="card">
+      <div class="card-tag" style="color:#9b7fe8;">Giai đoạn 1 · Ngày 1–30</div>
+      <h3>Hồi phục ký ức</h3>
+      <p>Đánh thức lại N2, bắt đầu shadowing từ cơ bản, tập nói một mình (hitorigoto), ôn lại toàn bộ ngữ pháp N2 và bắt đầu N1.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag" style="color:#5cb88a;">Giai đoạn 2 · Ngày 31–60</div>
+      <h3>Xây nền hội thoại thật</h3>
+      <p>Giao tiếp với người Nhật thật qua iTalki, shadowing drama đời thường, đọc NHK Web Easy, viết nhật ký tiếng Nhật.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag" style="color:#c8a96e;">Giai đoạn 3 · Ngày 61–80</div>
+      <h3>Nâng cao — Think in Japanese</h3>
+      <p>Loại bỏ tiếng Việt trong đầu, luyện pitch accent, đọc báo thật, nghe talk show, tăng cường độ hội thoại.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag" style="color:#e05c5c;">Giai đoạn 4 · Ngày 81–100</div>
+      <h3>Thực chiến & hoàn thiện</h3>
+      <p>Thảo luận chủ đề phức tạp, làm mock test N1, học thành ngữ và văn hóa sâu, chuẩn bị thi thật.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <p class="section-sub">Triết lý học</p>
+
+  <div class="tips">
+    <div class="tip">
+      <div class="tip-icon">🧠</div>
+      <div class="tip-text"><strong>N2 không mất — chỉ đang ngủ</strong>Não bạn vẫn còn kiến thức N2. 30 ngày đầu là đánh thức lại, không phải học từ đầu. Bạn sẽ tiến nhanh hơn người mới rất nhiều.</div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🗣️</div>
+      <div class="tip-text"><strong>Output chiếm 40% thời gian</strong>Cứ 2 giờ học thì phải có ít nhất 45 phút nói hoặc viết. Không output = không tiến bộ hội thoại dù học bao nhiêu.</div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🎭</div>
+      <div class="tip-text"><strong>Shadowing là xương sống</strong>Không chỉ nghe — mà bắt chước y chang giọng, nhịp, cảm xúc. Đây là cách não học âm thanh và cấu trúc câu cùng lúc.</div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">📅</div>
+      <div class="tip-text"><strong>Không bỏ ngày nào</strong>30 phút kém hơn 3 tiếng. Momentum quan trọng hơn cường độ. Một ngày bỏ = mất 3 ngày để lấy lại thói quen.</div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🎯</div>
+      <div class="tip-text"><strong>Học theo chủ đề</strong>Mỗi tuần 1 chủ đề: đặt nhà hàng, nói về công việc, sức khỏe... Học theo ngữ cảnh nhớ lâu gấp 3 lần học rải rác.</div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">😌</div>
+      <div class="tip-text"><strong>Chấp nhận sai</strong>Khi nói với người Nhật, đừng sợ sai. Fluency đến từ việc nói nhiều, không phải nói đúng. Người Nhật rất kiên nhẫn với người học.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <p class="section-sub">Danh sách chủ đề hội thoại theo tuần (14 tuần)</p>
+  <div class="week-grid">
+    <div class="week-item"><div class="week-label">Tuần 1–2</div><div class="week-title">Giới thiệu bản thân, gia đình</div><div class="week-body">Tên, tuổi, quê hương, nghề nghiệp, gia đình, sở thích cơ bản</div></div>
+    <div class="week-item"><div class="week-label">Tuần 3–4</div><div class="week-title">Sinh hoạt hàng ngày</div><div class="week-body">Buổi sáng, bữa ăn, đi làm, mua đồ, nấu ăn, dọn nhà</div></div>
+    <div class="week-item"><div class="week-label">Tuần 5–6</div><div class="week-title">Ăn uống & nhà hàng</div><div class="week-body">Gọi món, khen đồ ăn, nói về ẩm thực, đặt bàn, chia hóa đơn</div></div>
+    <div class="week-item"><div class="week-label">Tuần 7–8</div><div class="week-title">Công việc & sự nghiệp</div><div class="week-body">Nghề nghiệp, đồng nghiệp, họp hành, áp lực, mục tiêu</div></div>
+    <div class="week-item"><div class="week-label">Tuần 9–10</div><div class="week-title">Du lịch & địa điểm</div><div class="week-body">Kế hoạch du lịch, địa điểm yêu thích, hỏi đường, phương tiện</div></div>
+    <div class="week-item"><div class="week-label">Tuần 11</div><div class="week-title">Sức khỏe & cảm xúc</div><div class="week-body">Triệu chứng bệnh, đi khám, cảm xúc, tâm trạng, stress</div></div>
+    <div class="week-item"><div class="week-label">Tuần 12</div><div class="week-title">Thời sự & xã hội</div><div class="week-body">Tin tức, vấn đề xã hội Nhật Bản, ý kiến cá nhân, tranh luận nhẹ</div></div>
+    <div class="week-item"><div class="week-label">Tuần 13–14</div><div class="week-title">Văn hóa & triết học</div><div class="week-body">Giá trị sống, quan điểm, văn hóa Nhật vs Việt, tương lai</div></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PHASE 1
+══════════════════════════════════════════ -->
+<div id="phase1" class="section">
+  <div class="section-header">
+    <div class="section-num" style="color:#9b7fe8; opacity:0.4;">一</div>
+    <div class="section-meta">
+      <div class="section-days" style="color:#9b7fe8;">Giai đoạn 1 · Ngày 1–30</div>
+      <div class="section-title">Hồi phục ký ức — Wake up your Japanese</div>
+      <div class="section-desc">Đánh thức lại toàn bộ kiến thức N2 đang ngủ quên, tập nghe nhiều, bắt đầu nói một mình để não quen sản xuất tiếng Nhật.</div>
+    </div>
+  </div>
+
+  <div class="jp-quote">
+    継続は力なり<br>
+    <div class="jp-quote-sub">Kiên trì là sức mạnh — câu phương châm cho 30 ngày đầu</div>
+  </div>
+
+  <!-- SHADOWING -->
+  <p class="section-sub">1. Shadowing — Nền tảng phát âm và ngữ điệu</p>
+  <div class="block">
+    <div class="block-header">
+      <h3>Shadowing là gì và tại sao quan trọng?</h3>
+      <span class="tag tag-purple">Core skill</span>
+    </div>
+    <div class="block-body">
+      <p>Shadowing là kỹ thuật bắt chước giọng nói người bản ngữ y chang — không chỉ phát âm, mà cả nhịp điệu, ngữ điệu (intonation), tốc độ, cảm xúc. Đây là phương pháp được các phiên dịch viên chuyên nghiệp Nhật Bản sử dụng để đạt trình độ nói tự nhiên.</p>
+      <p>Khác với đọc to hoặc luyện phát âm thông thường, shadowing buộc não bạn xử lý âm thanh và sản xuất ngôn ngữ cùng lúc — giống cách trẻ em học nói. Sau 30 ngày luyện đều, bạn sẽ cảm thấy câu "tự chảy ra" thay vì phải dịch từ trong đầu.</p>
+    </div>
+  </div>
+  <div class="cards-3">
+    <div class="card">
+      <div class="card-tag">Tuần 1–2</div>
+      <h3>Shadowing chậm 0.8x</h3>
+      <ul>
+        <li>Dùng sách <strong>Shadowing: Let's Speak Japanese</strong> (Kikuchi Satoru) — quyển beginner/intermediate</li>
+        <li>Bắt đầu với tốc độ 0.8x trên app (Language Player hoặc VLC)</li>
+        <li>Nghe 2–3 lần rồi mới bắt đầu nói theo, không đọc text trước</li>
+        <li>30 phút/ngày, chia làm 2 lần 15 phút nếu khó tập trung</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag">Tuần 3–4</div>
+      <h3>Tăng lên 1.0x — 1.1x</h3>
+      <ul>
+        <li>Tốc độ bình thường. Bắt đầu bắt chước cả cảm xúc trong giọng nói</li>
+        <li>Ghi âm lại bản thân, nghe và so sánh với bản gốc</li>
+        <li>Chú ý đặc biệt: chỗ ngừng nghỉ (間), nhịp thở, âm cuối câu</li>
+        <li>Thêm drama nhẹ: 5 phút shadowing câu thoại từ video YouTube</li>
+      </ul>
+    </div>
+    <div class="card card-highlight">
+      <div class="card-tag">Mỗi ngày</div>
+      <h3>Quy trình shadowing chuẩn</h3>
+      <ul>
+        <li>Bước 1: Nghe toàn bộ đoạn, không nhìn text</li>
+        <li>Bước 2: Nghe lần 2, đọc text theo (mumbling)</li>
+        <li>Bước 3: Shadow không nhìn text, bắt chước mọi thứ</li>
+        <li>Bước 4: Ghi âm → nghe lại → phát hiện điểm sai</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- HITORIGOTO -->
+  <p class="section-sub">2. Hitorigoto (独り言) — Nói chuyện một mình</p>
+  <div class="block">
+    <div class="block-header">
+      <h3>Kỹ thuật Hitorigoto — Bước đột phá cho hội thoại</h3>
+      <span class="tag tag-green">Speaking core</span>
+    </div>
+    <div class="block-body">
+      <p>Hitorigoto nghĩa là "tự độc thoại" — mô tả những gì bạn đang làm, nhìn thấy, hoặc nghĩ bằng tiếng Nhật. Đây là kỹ thuật ít người biết nhưng cực kỳ hiệu quả để loại bỏ bước "dịch" từ tiếng Việt.</p>
+      <p>Ví dụ: Khi pha cà phê sáng: <em>"今コーヒーを入れてる。ちょっと眠いな。今日は会議があるから早く起きた。天気はどうかな…"</em></p>
+      <p>Không cần nói hay, không cần đúng hoàn toàn. Mục tiêu là buộc não sản xuất tiếng Nhật liên tục. Bắt đầu 5 phút/ngày, tăng dần lên 15 phút vào cuối tháng.</p>
+    </div>
+  </div>
+  <div class="cards-2">
+    <div class="card">
+      <div class="card-tag">Tình huống mỗi ngày</div>
+      <h3>Khi nào thì hitorigoto?</h3>
+      <ul>
+        <li>Khi nấu ăn: mô tả nguyên liệu, bước nấu</li>
+        <li>Khi đi bộ: mô tả cảnh vật xung quanh</li>
+        <li>Trước khi ngủ: kể lại 3 việc đã làm hôm nay</li>
+        <li>Khi xem ảnh cũ: mô tả ảnh bằng tiếng Nhật</li>
+        <li>Khi lên kế hoạch: nói ra lịch ngày mai</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag">Nâng cấp</div>
+      <h3>Ghi âm và phân tích</h3>
+      <ul>
+        <li>Ghi âm 2 phút nói về chủ đề tự chọn</li>
+        <li>Nghe lại: chú ý chỗ bị dừng, từ hay dùng sai</li>
+        <li>Viết ra danh sách từ/cấu trúc chưa biết</li>
+        <li>Học đúng → ghi âm lại → so sánh tiến bộ</li>
+        <li>Tuần 4: thử nói 5 phút liên tục không dừng</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- NGỮ PHÁP -->
+  <p class="section-sub">3. Ngữ pháp — Ôn N2 & bắt đầu N1</p>
+  <div class="cards-2">
+    <div class="card">
+      <div class="card-tag">Ngày 1–15 · Ôn N2</div>
+      <h3>Shin Kanzen Master N2 Ngữ pháp</h3>
+      <ul>
+        <li>5 điểm ngữ pháp/ngày, học đều không dồn</li>
+        <li>Với mỗi mẫu: đọc giải thích → xem ví dụ → tự đặt 2 câu riêng</li>
+        <li>Ưu tiên các mẫu diễn cảm xúc: 〜てしょうがない、〜ずにはいられない</li>
+        <li>Làm bài tập ở cuối chương ngay trong ngày</li>
+        <li>Cuối tuần: ôn lại toàn bộ 35 mẫu của tuần đó</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag">Ngày 16–30 · Bắt đầu N1</div>
+      <h3>Shin Kanzen Master N1 Ngữ pháp</h3>
+      <ul>
+        <li>Tiếp tục 5 điểm/ngày nhưng chú ý hơn vì N1 khó hơn</li>
+        <li>Chú ý mẫu hay dùng trong nói: 〜にすぎない、〜というものだ、〜とはいえ</li>
+        <li>Mẫu N1 thường nghe thấy trên TV: 〜に他ならない、〜をものともせず</li>
+        <li>Viết nhật ký dùng mẫu ngữ pháp mới học trong ngày</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TỪ VỰNG -->
+  <p class="section-sub">4. Từ vựng — Anki 20 từ mỗi ngày</p>
+  <div class="block">
+    <div class="block-header">
+      <h3>Hệ thống Anki SRS — Không bao giờ quên từ đã học</h3>
+      <span class="tag tag-blue">Vocabulary</span>
+    </div>
+    <div class="block-body">
+      <p>Anki dùng thuật toán Spaced Repetition (SRS) — từ sắp quên mới cho xem lại. Đây là cách học từ vựng khoa học nhất, tiết kiệm thời gian nhất. Dùng deck <strong>Core 10k Japanese</strong> hoặc <strong>N1 Vocabulary by Frequency</strong>.</p>
+      <p><strong>Cài đặt tối ưu:</strong> New cards/day: 20 · Max reviews: 150 · Ease factor: 2.5 · Review khi thức dậy buổi sáng (15 phút) trước khi làm gì khác.</p>
+      <p><strong>Mẹo:</strong> Khi gặp từ mới ngoài Anki (trong bài đọc, podcast), thêm ngay vào deck custom. Từ học trong ngữ cảnh thật nhớ lâu hơn từ học theo list.</p>
+    </div>
+  </div>
+
+  <!-- INPUT THỤ ĐỘNG -->
+  <p class="section-sub">5. Input thụ động — Nghe nền mỗi ngày</p>
+  <div class="cards-3">
+    <div class="card">
+      <div class="card-tag">Podcast</div>
+      <h3>Nihongo con Teppei</h3>
+      <p>Podcast tiếng Nhật thuần — không có giải thích tiếng Anh hay tiếng Việt. Mỗi tập 10–15 phút, Teppei nói chủ đề đời thường với tốc độ tự nhiên. Tập nghe khi đi bộ, rửa bát, tập thể dục.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Tin tức</div>
+      <h3>NHK Web Easy</h3>
+      <p>Tin tức Nhật Bản viết bằng tiếng Nhật đơn giản hơn, có furigana. Có cả bản audio để nghe. Đọc + nghe 1 bài/ngày, 10 phút. Bắt đầu tiếp xúc với từ vựng thời sự từ sớm.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">YouTube</div>
+      <h3>Vlog người Nhật thật</h3>
+      <p>Tìm kênh vlog đời thường: nấu ăn, đi chơi, một ngày của tôi (一日vlog). Không cần hiểu 100%. Mục tiêu là quen tai với nhịp nói thật, không phải tiếng Nhật "sạch" trong sách giáo khoa.</p>
+    </div>
+  </div>
+
+  <div class="milestones">
+    <h4>Mốc cuối giai đoạn 1 — Ngày 30</h4>
+    <div class="milestone-list">
+      <span class="milestone-chip">Hiểu 70% khi nghe chậm (0.9x)</span>
+      <span class="milestone-chip">Nói 2 phút liên tục về chủ đề quen</span>
+      <span class="milestone-chip">Nhớ lại 80% ngữ pháp N2</span>
+      <span class="milestone-chip">Đã học 600 từ mới qua Anki</span>
+      <span class="milestone-chip">Shadowing 1.0x thoải mái</span>
+      <span class="milestone-chip">Hitorigoto 10 phút/ngày</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PHASE 2
+══════════════════════════════════════════ -->
+<div id="phase2" class="section">
+  <div class="section-header">
+    <div class="section-num" style="color:#5cb88a; opacity:0.4;">二</div>
+    <div class="section-meta">
+      <div class="section-days" style="color:#5cb88a;">Giai đoạn 2 · Ngày 31–60</div>
+      <div class="section-title">Xây nền hội thoại — Real conversation begins</div>
+      <div class="section-desc">Giao tiếp với người Nhật thật lần đầu tiên, luyện từng chủ đề đời thường, đọc báo, viết nhật ký để người bản ngữ sửa.</div>
+    </div>
+  </div>
+
+  <div class="jp-quote">
+    七転び八起き<br>
+    <div class="jp-quote-sub">Ngã bảy lần đứng dậy tám — sai rồi sửa, đó là cách học hội thoại</div>
+  </div>
+
+  <!-- ITALKI -->
+  <p class="section-sub">1. iTalki — Nói với người Nhật thật</p>
+  <div class="block">
+    <div class="block-header">
+      <h3>Tại sao iTalki và bắt đầu thế nào?</h3>
+      <span class="tag tag-green">Core — bắt buộc</span>
+    </div>
+    <div class="block-body">
+      <p>iTalki là nền tảng kết nối bạn với gia sư tiếng Nhật (professional tutor) hoặc người bạn trao đổi ngôn ngữ (community tutor / language partner). Đây là phần quan trọng nhất của giai đoạn 2 — không có giao tiếp thật thì không thể cải thiện hội thoại.</p>
+      <p><strong>Lịch đề xuất:</strong> 3 buổi/tuần × 30–45 phút. Mỗi buổi tập trung 1 chủ đề cụ thể (đã lên kế hoạch trước). Đừng chờ "đủ giỏi" mới bắt đầu — bắt đầu ngay từ ngày 31.</p>
+      <p><strong>Chuẩn bị trước mỗi buổi:</strong> Viết ra 5–10 từ/cụm từ bạn muốn dùng trong chủ đề hôm nay. Ghi lại từ không biết trong buổi học để tra sau. Cuối buổi: yêu cầu tutor chỉ ra 3 lỗi hay mắc nhất.</p>
+    </div>
+  </div>
+  <div class="cards-3">
+    <div class="card">
+      <div class="card-tag">Tháng 2 · Tuần 1–2</div>
+      <h3>Chủ đề sinh hoạt</h3>
+      <ul>
+        <li>Buổi 1: Kể về một ngày bình thường của bạn</li>
+        <li>Buổi 2: Nói về bữa ăn, đồ ăn yêu thích, ăn nhà hàng</li>
+        <li>Buổi 3: Mô tả khu phố, nhà bạn đang sống</li>
+        <li>Sau: nhờ tutor đóng vai tình huống thực tế</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag">Tháng 2 · Tuần 3–4</div>
+      <h3>Chủ đề cảm xúc & quan hệ</h3>
+      <ul>
+        <li>Buổi 4: Nói về gia đình, bạn bè, mối quan hệ</li>
+        <li>Buổi 5: Chia sẻ về sở thích, niềm vui, điều ghét</li>
+        <li>Buổi 6: Kể chuyện vui/buồn đã xảy ra gần đây</li>
+        <li>Luyện thêm: cách diễn đạt cảm xúc tự nhiên</li>
+      </ul>
+    </div>
+    <div class="card card-highlight">
+      <div class="card-tag">Mẹo iTalki</div>
+      <h3>Tận dụng tối đa</h3>
+      <ul>
+        <li>Chọn tutor người Nhật trẻ (20–35 tuổi) để học khẩu ngữ hiện đại</li>
+        <li>Yêu cầu sửa lỗi ngay trong buổi, không chờ sau</li>
+        <li>Ghi âm buổi học → nghe lại trên đường về</li>
+        <li>HelloTalk để chat text miễn phí với người Nhật</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SHADOWING DRAMA -->
+  <p class="section-sub">2. Shadowing Drama — Tiếng Nhật thật ngoài đời</p>
+  <div class="block">
+    <div class="block-header">
+      <h3>Tại sao dùng drama thay sách giáo khoa?</h3>
+      <span class="tag tag-purple">Advanced shadowing</span>
+    </div>
+    <div class="block-body">
+      <p>Drama Nhật Bản chứa tiếng Nhật thật: câu rút gọn, tiếng lóng, cách nói bỏ bớt chủ ngữ, cảm thán tự nhiên (あ、えっと、ね、よ、な...). Đây là kiểu tiếng Nhật không bao giờ xuất hiện trong sách giáo khoa nhưng người Nhật dùng mỗi ngày.</p>
+      <p><strong>Quy trình shadowing 1 cảnh:</strong> Xem không sub → xem sub tiếng Nhật → shadow từng câu chậm → shadow toàn cảnh tốc độ bình thường → ghi âm → so sánh. Mỗi ngày 20–30 phút.</p>
+    </div>
+  </div>
+  <div class="cards-2">
+    <div class="card">
+      <div class="card-tag">Drama đề xuất</div>
+      <h3>Cho giai đoạn này</h3>
+      <ul>
+        <li><strong>深夜食堂 (Midnight Diner)</strong> — chậm, rõ, tiếng Nhật ấm áp đời thường</li>
+        <li><strong>カルテット (Quartet)</strong> — tiếng Nhật tinh tế, nhiều cách diễn đạt hay</li>
+        <li><strong>孤独のグルメ</strong> — monologue một mình, lý tưởng để học hitorigoto kiểu Nhật</li>
+        <li><strong>ゆるキャン△</strong> — ngôn ngữ tự nhiên của bạn trẻ, nhiều slang nhẹ</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag">Điểm cần học từ drama</div>
+      <h3>Những gì sách không dạy</h3>
+      <ul>
+        <li>Câu rút gọn: 行かない？→ 行かなくない？</li>
+        <li>Cảm thán: あ、えっと、なんか、ていうか、まあ</li>
+        <li>Nhấn mạnh: めっちゃ、超、かなり、けっこう</li>
+        <li>Kết câu thân mật: ～じゃん、～だよね、～でしょ、～かな</li>
+        <li>Cách bỏ chủ ngữ tự nhiên trong hội thoại</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ĐỌC -->
+  <p class="section-sub">3. Đọc — Từ NHK Web Easy đến báo thật</p>
+  <div class="cards-2">
+    <div class="card">
+      <div class="card-tag">Ngày 31–45 · Giai đoạn đọc 1</div>
+      <h3>NHK Web Easy (nhk.or.jp/ne)</h3>
+      <ul>
+        <li>1 bài/ngày, đọc hết trong 10–15 phút</li>
+        <li>Có furigana, từ khó được highlight</li>
+        <li>Nghe audio bài đọc sau khi đọc xong</li>
+        <li>Tóm tắt lại nội dung bằng miệng bằng tiếng Nhật (2–3 câu)</li>
+        <li>Thêm 5 từ mới từ bài vào Anki</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag">Ngày 46–60 · Giai đoạn đọc 2</div>
+      <h3>Báo thật — Asahi / Yahoo Japan</h3>
+      <ul>
+        <li>Thử đọc bài ngắn trên Yahoo Japan News</li>
+        <li>Chưa cần hiểu hết, mục tiêu 60–70% là ổn</li>
+        <li>Dùng Yomichan (browser extension) tra từ bằng hover</li>
+        <li>Tập đọc nhanh, không tra từng từ một</li>
+        <li>Chọn chủ đề quen: ăn uống, du lịch, văn hóa trước</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- NHẬT KÝ -->
+  <p class="section-sub">4. Nhật ký tiếng Nhật — Output hàng ngày</p>
+  <div class="block">
+    <div class="block-header">
+      <h3>Viết nhật ký + đăng lên HiNative để được sửa</h3>
+      <span class="tag tag-blue">Writing + feedback</span>
+    </div>
+    <div class="block-body">
+      <p>Mỗi tối viết 5–10 câu về ngày hôm đó bằng tiếng Nhật. Không cần hay, chỉ cần thật. Sau đó đăng lên <strong>HiNative</strong> — nền tảng miễn phí nơi người Nhật bản ngữ sẽ sửa lỗi cho bạn thường trong 1–2 giờ.</p>
+      <p>Lợi ích kép: vừa rèn output viết, vừa học được cách diễn đạt tự nhiên từ người Nhật sửa. Lưu tất cả các lần được sửa vào một file riêng — đây là kho từ/cấu trúc quý giá nhất của bạn.</p>
+      <p><strong>Mẫu nhật ký:</strong> "今日は〜した。〜だったから、〜と思った。明日は〜するつもりだ。" — 3 câu này đủ cho 1 ngày khi mới bắt đầu.</p>
+    </div>
+  </div>
+
+  <!-- NGỮ PHÁP N1 -->
+  <p class="section-sub">5. Ngữ pháp N1 — Tiếp tục đều đặn</p>
+  <div class="cards-2">
+    <div class="card">
+      <div class="card-tag">Ngày 31–60</div>
+      <h3>Shin Kanzen Master N1 Ngữ pháp</h3>
+      <ul>
+        <li>5 mẫu/ngày, không cần vội. Đều quan trọng hơn nhiều</li>
+        <li>Chú ý mẫu diễn đạt ý kiến: 〜ないわけにはいかない、〜に決まっている</li>
+        <li>Mẫu hay dùng khi nói chuyện: 〜ものだから、〜とはいうものの、〜たりとも</li>
+        <li>Cuối tuần: tạo flashcard ngữ pháp, ôn lại tuần đó</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag">Chiến lược</div>
+      <h3>Dùng ngữ pháp mới học ngay</h3>
+      <ul>
+        <li>Ngay sau khi học mẫu mới → dùng trong hitorigoto buổi tối</li>
+        <li>Dùng trong nhật ký → được sửa nếu sai → nhớ lâu hơn</li>
+        <li>Thử dùng với tutor iTalki → nhận feedback ngay</li>
+        <li>Chú ý khi nghe drama: có mẫu vừa học không? ✓</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="milestones">
+    <h4>Mốc cuối giai đoạn 2 — Ngày 60</h4>
+    <div class="milestone-list">
+      <span class="milestone-chip">Nói 5 phút liên tục về mọi chủ đề quen</span>
+      <span class="milestone-chip">Giao tiếp thoải mái với người Nhật thật</span>
+      <span class="milestone-chip">Đọc NHK Web Easy hiểu 90%</span>
+      <span class="milestone-chip">Đọc Yahoo Japan News hiểu 60–70%</span>
+      <span class="milestone-chip">Viết nhật ký 10 câu/ngày tự nhiên</span>
+      <span class="milestone-chip">Học xong 60% N1 ngữ pháp</span>
+      <span class="milestone-chip">Có 1200+ từ trong Anki</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PHASE 3
+══════════════════════════════════════════ -->
+<div id="phase3" class="section">
+  <div class="section-header">
+    <div class="section-num" style="color:#c8a96e; opacity:0.4;">三</div>
+    <div class="section-meta">
+      <div class="section-days" style="color:#c8a96e;">Giai đoạn 3 · Ngày 61–80</div>
+      <div class="section-title">Nâng cao — Think in Japanese</div>
+      <div class="section-desc">Giai đoạn chuyển đổi — từ "biết tiếng Nhật" sang "sống trong tiếng Nhật". Loại bỏ bước dịch, luyện pitch accent, đọc báo thật hàng ngày.</div>
+    </div>
+  </div>
+
+  <div class="jp-quote">
+    日本語で夢を見るようになったら本物だ<br>
+    <div class="jp-quote-sub">Khi bạn mơ bằng tiếng Nhật — đó là khi bạn thật sự thành thạo</div>
+  </div>
+
+  <!-- FULL IMMERSION -->
+  <p class="section-sub">1. Full Japanese Mode — Sống trong tiếng Nhật</p>
+  <div class="block">
+    <div class="block-header">
+      <h3>Chuyển toàn bộ môi trường sang tiếng Nhật</h3>
+      <span class="tag tag-gold">Immersion strategy</span>
+    </div>
+    <div class="block-body">
+      <p>Từ ngày 61, thực hiện thay đổi môi trường: đổi ngôn ngữ điện thoại, máy tính, đồng hồ sang tiếng Nhật. Theo dõi tài khoản mạng xã hội Nhật. Đọc tin tức tiếng Nhật thay vì tiếng Việt.</p>
+      <p>Khi gặp tình huống hàng ngày — mua hàng, đặt đồ ăn, lên kế hoạch — hãy "nói thầm" trong đầu bằng tiếng Nhật trước. Mục tiêu: 60% suy nghĩ bằng tiếng Nhật vào cuối giai đoạn này.</p>
+      <p><strong>Lên lịch iTalki 5 buổi/tuần.</strong> Tăng từ 30 phút lên 45–60 phút/buổi. Bắt đầu nói về chủ đề khó hơn: quan điểm cá nhân, tin tức, phân tích.</p>
+    </div>
+  </div>
+  <div class="cards-3">
+    <div class="card">
+      <div class="card-tag">Môi trường số</div>
+      <h3>Chuyển sang tiếng Nhật</h3>
+      <ul>
+        <li>Điện thoại: Settings → General → Language → 日本語</li>
+        <li>Đổi Google, YouTube sang tài khoản Nhật</li>
+        <li>Follow tài khoản Twitter/X người Nhật thật</li>
+        <li>Xem YouTube Japan (おすすめ thay vì Home)</li>
+        <li>Đọc weather forecast bằng 天気予報</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag">Hội thoại nâng cao</div>
+      <h3>Chủ đề tuần 9–12</h3>
+      <ul>
+        <li>Tuần 9: Sức khỏe, đi bác sĩ, lối sống lành mạnh</li>
+        <li>Tuần 10: Du lịch, địa điểm muốn đến ở Nhật</li>
+        <li>Tuần 11: Tin tức — đọc 1 bài rồi kể lại</li>
+        <li>Tuần 12: Nói về công việc, mục tiêu, ước mơ</li>
+      </ul>
+    </div>
+    <div class="card card-highlight">
+      <div class="card-tag">Ở Nagoya — lợi thế lớn</div>
+      <h3>Hội thoại với người Nhật thật</h3>
+      <ul>
+        <li>Tìm 日本語交流会 tại thư viện Nagoya</li>
+        <li>Volunteering với người Nhật cao tuổi</li>
+        <li>Meetup.com → International friendship Nagoya</li>
+        <li>Tham gia câu lạc bộ (tennis, hiking, game...)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PITCH ACCENT -->
+  <p class="section-sub">2. Pitch Accent — Trọng âm như người Nhật</p>
+  <div class="block">
+    <div class="block-header">
+      <h3>Tại sao pitch accent quan trọng với nói tự nhiên?</h3>
+      <span class="tag tag-red">Pronunciation</span>
+    </div>
+    <div class="block-body">
+      <p>Tiếng Nhật là ngôn ngữ có pitch accent — cao độ của âm tiết thay đổi nghĩa hoặc làm câu nghe tự nhiên/giả tạo. Người Nhật nhận ra người nước ngoài ngay lập tức qua pitch accent, dù phát âm từng âm tiết đúng.</p>
+      <p>Ví dụ: <strong>橋 (hashi)</strong> — cái cầu: H→L. <strong>箸 (hashi)</strong> — đũa: L→H. Đây là lý do người nước ngoài đôi khi bị hiểu nhầm dù nói đúng từ.</p>
+      <p><strong>Lộ trình 20 ngày pitch accent:</strong> Ngày 1–5: học lý thuyết 4 pattern cơ bản (heiban, atamadaka, nakadaka, odaka). Ngày 6–20: luyện 10 từ/ngày theo pattern, dùng app Prosody Tutor hoặc Dogen trên YouTube.</p>
+    </div>
+  </div>
+  <div class="cards-2">
+    <div class="card">
+      <div class="card-tag">Tài nguyên pitch accent</div>
+      <h3>Bắt đầu từ đâu</h3>
+      <ul>
+        <li><strong>Dogen's Japanese Phonetics</strong> — YouTube, miễn phí, rất chi tiết</li>
+        <li><strong>Prosody Tutor</strong> — app luyện và kiểm tra pitch accent</li>
+        <li><strong>Forvo</strong> — nghe người Nhật bản địa phát âm từng từ</li>
+        <li>Từ điển <strong>Takoboto</strong> — hiển thị pitch accent của từng từ</li>
+        <li>Shadowing drama: chú ý cao độ từng âm tiết, không chỉ phát âm</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag">Ưu tiên luyện trước</div>
+      <h3>50 từ hay dùng nhất</h3>
+      <ul>
+        <li>Tên bản thân, thành phố, nước (hay bị sai nhất)</li>
+        <li>Động từ thông dụng: 食べる、飲む、行く、来る、する</li>
+        <li>Tính từ cảm xúc: 嬉しい、悲しい、楽しい、難しい</li>
+        <li>Danh từ đời thường: 橋・箸、雨・飴, など cặp đồng âm</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ĐỌC BÁO THẬT -->
+  <p class="section-sub">3. Đọc báo Nhật thật — Asahi / Mainichi hàng ngày</p>
+  <div class="block">
+    <div class="block-header">
+      <h3>Chiến lược đọc báo hiệu quả</h3>
+      <span class="tag tag-blue">Reading N1 level</span>
+    </div>
+    <div class="block-body">
+      <p>Mục tiêu giai đoạn này: đọc 1 bài báo Asahi/Mainichi hoàn chỉnh và tóm tắt được nội dung. Chưa cần hiểu 100% — 70–75% là đủ để tiến bộ.</p>
+      <p><strong>Cách đọc hiệu quả:</strong> Lần 1 — đọc nhanh, đoán nghĩa từ ngữ cảnh, KHÔNG tra từ điển. Lần 2 — dùng Yomichan tra từ không hiểu ảnh hưởng đến nội dung chính. Lần 3 — đọc to toàn bộ bài. Sau đó tóm tắt 3 câu bằng miệng.</p>
+      <p><strong>Chủ đề nên đọc trước:</strong> Văn hóa Nhật Bản, ẩm thực, du lịch → rồi mới sang kinh tế, chính trị khi từ vựng đã đủ.</p>
+    </div>
+  </div>
+
+  <!-- NGHE NÂNG CAO -->
+  <p class="section-sub">4. Nghe nâng cao — Talk show & Radio Nhật</p>
+  <div class="cards-3">
+    <div class="card">
+      <div class="card-tag">Talk show</div>
+      <h3>Variety TV Nhật</h3>
+      <ul>
+        <li><strong>有吉弘行のダレトク</strong> — talk show đời thường, ngôn ngữ tự nhiên</li>
+        <li><strong>マツコの知らない世界</strong> — phong cách nói chuyện rất tự nhiên</li>
+        <li>Chú ý: cách chêm lời (あー、そうなんですか), cách phản ứng</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag">Podcast nâng cao</div>
+      <h3>Cho trình N2–N1</h3>
+      <ul>
+        <li><strong>Nihongo con Teppei (not for beginners)</strong></li>
+        <li><strong>ゆる言語学ラジオ</strong> — thảo luận về ngôn ngữ, trình độ cao</li>
+        <li><strong>コテンラジオ</strong> — lịch sử, văn hóa, tiếng Nhật giàu từ vựng</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag">NHK Radio</div>
+      <h3>Nghe radio Nhật miễn phí</h3>
+      <ul>
+        <li>App <strong>NHK Radio</strong> — phát 24/7, hoàn toàn miễn phí</li>
+        <li>NHK World Radio Japan — có chương trình tin tức</li>
+        <li>Nghe khi đi làm, tập thể dục như một người Nhật thật</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="milestones">
+    <h4>Mốc cuối giai đoạn 3 — Ngày 80</h4>
+    <div class="milestone-list">
+      <span class="milestone-chip">Tự nhiên suy nghĩ bằng tiếng Nhật 60%</span>
+      <span class="milestone-chip">Đọc Asahi hiểu 75% không từ điển</span>
+      <span class="milestone-chip">Phát âm pitch accent cải thiện rõ rệt</span>
+      <span class="milestone-chip">Hội thoại 10 phút về chủ đề phức tạp</span>
+      <span class="milestone-chip">Nghe talk show hiểu 70%</span>
+      <span class="milestone-chip">Học xong 85% N1 ngữ pháp</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PHASE 4
+══════════════════════════════════════════ -->
+<div id="phase4" class="section">
+  <div class="section-header">
+    <div class="section-num" style="color:#e05c5c; opacity:0.4;">四</div>
+    <div class="section-meta">
+      <div class="section-days" style="color:#e05c5c;">Giai đoạn 4 · Ngày 81–100</div>
+      <div class="section-title">Thực chiến & Hoàn thiện — Final push</div>
+      <div class="section-desc">Sử dụng tiếng Nhật như một công cụ sống hoàn chỉnh. Thảo luận mọi chủ đề, chuẩn bị thi N1, luyện tiếng Nhật chuyên sâu về văn hóa.</div>
+    </div>
+  </div>
+
+  <div class="jp-quote">
+    終わりよければすべてよし<br>
+    <div class="jp-quote-sub">Kết thúc tốt đẹp thì tất cả đều tốt — 20 ngày cuối quyết định tất cả</div>
+  </div>
+
+  <!-- DEBATE & OPINION -->
+  <p class="section-sub">1. Hội thoại cấp độ cao — Debate & Opinion</p>
+  <div class="block">
+    <div class="block-header">
+      <h3>Thảo luận chủ đề phức tạp — nói ý kiến như người Nhật</h3>
+      <span class="tag tag-red">Speaking — final level</span>
+    </div>
+    <div class="block-body">
+      <p>Giai đoạn này không chỉ giao tiếp được — mà phải diễn đạt được ý kiến, quan điểm, cảm xúc sâu sắc bằng tiếng Nhật. Đây là ranh giới giữa "nói được tiếng Nhật" và "sống bằng tiếng Nhật".</p>
+      <p><strong>Cấu trúc buổi iTalki giai đoạn 4:</strong> 5 phút — tóm tắt tin tức đọc sáng hôm đó bằng tiếng Nhật. 20 phút — thảo luận tự do về chủ đề tutor đặt ra. 10 phút — role-play tình huống: phỏng vấn, tranh luận, thuyết phục. 10 phút — feedback tổng hợp.</p>
+    </div>
+  </div>
+  <div class="cards-2">
+    <div class="card">
+      <div class="card-tag">Chủ đề thảo luận nâng cao</div>
+      <h3>Tuần 13–14</h3>
+      <ul>
+        <li>少子化問題 — vấn đề tỷ lệ sinh thấp của Nhật</li>
+        <li>働き方改革 — cải cách cách làm việc</li>
+        <li>AI と社会 — trí tuệ nhân tạo và xã hội</li>
+        <li>日本の観光地の混雑問題 — overtourism</li>
+        <li>環境問題 — vấn đề môi trường</li>
+        <li>日越文化の違い — so sánh văn hóa Nhật-Việt</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag">Cấu trúc nói ý kiến N1</div>
+      <h3>Mẫu diễn đạt quan điểm</h3>
+      <ul>
+        <li>〜と思われます / 〜と考えられます (khách quan)</li>
+        <li>〜ではないかと思います (khiêm tốn)</li>
+        <li>〜という観点から見ると... (từ góc nhìn...)</li>
+        <li>確かに〜ですが、一方で〜 (thừa nhận + phản biện)</li>
+        <li>〜とはいえ、やはり〜 (dù vậy, vẫn...)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MOCK N1 -->
+  <p class="section-sub">2. Mock Test N1 — Chuẩn bị thi thật</p>
+  <div class="block">
+    <div class="block-header">
+      <h3>Kế hoạch luyện thi N1 20 ngày cuối</h3>
+      <span class="tag tag-gold">JLPT N1 prep</span>
+    </div>
+    <div class="block-body">
+      <p>N1 gồm 3 phần: 言語知識 (文字・語彙・文法) — 110 phút · 読解 (đọc hiểu) — 110 phút · 聴解 (nghe hiểu) — 60 phút. Tổng điểm 180, qua: 100/180 và mỗi phần ≥ 19/60.</p>
+      <p><strong>Lịch mock test:</strong> Ngày 81–85: làm từng phần riêng lẻ theo thời gian thật, chấm điểm. Ngày 86–90: phân tích điểm yếu, tập trung ôn. Ngày 91–95: làm đề thi đầy đủ lần 2. Ngày 96–100: review tổng hợp, giữ calm, maintain.</p>
+    </div>
+  </div>
+  <div class="cards-3">
+    <div class="card">
+      <div class="card-tag">Phần 1 · 語彙文法</div>
+      <h3>Từ vựng & ngữ pháp</h3>
+      <ul>
+        <li>JLPT N1 Official Practice Workbook (2 quyển)</li>
+        <li>Shin Kanzen Master N1 Vocabulary — ôn từ theo chủ đề</li>
+        <li>Chú ý phần 言い換え類義語 — từ đồng nghĩa, dễ sai</li>
+        <li>Làm tất cả đề cũ từ 2010 đến nay (tải trên JLPT official)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag">Phần 2 · 読解</div>
+      <h3>Đọc hiểu — điểm then chốt</h3>
+      <ul>
+        <li>Shin Kanzen Master N1 Reading — luyện chiến thuật đọc nhanh</li>
+        <li>Học cách đọc ý chính trước, chi tiết sau</li>
+        <li>Dạng bài khó nhất: 統合理解 (so sánh 2 bài)</li>
+        <li>Đọc báo Asahi hàng ngày là luyện thi đọc tốt nhất</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag">Phần 3 · 聴解</div>
+      <h3>Nghe hiểu</h3>
+      <ul>
+        <li>Shin Kanzen Master N1 Listening</li>
+        <li>Dạng hay rớt: 即時応答 — phản ứng ngay lập tức</li>
+        <li>Luyện bằng drama + podcast hàng ngày = luyện thi nghe</li>
+        <li>Làm đề nghe cũ từ JLPT, tập tốc độ thật</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- VĂN HÓA -->
+  <p class="section-sub">3. Văn hóa & Thành ngữ — Nói tự nhiên như người Nhật</p>
+  <div class="cards-2">
+    <div class="card">
+      <div class="card-tag">Thành ngữ & Tục ngữ</div>
+      <h3>慣用句・ことわざ — 2 câu/ngày</h3>
+      <ul>
+        <li>猿も木から落ちる — dù giỏi cũng có lúc sai</li>
+        <li>七転び八起き — ngã bảy lần đứng dậy tám</li>
+        <li>井の中の蛙 — ếch ngồi đáy giếng</li>
+        <li>石の上にも三年 — kiên trì 3 năm sẽ thành công</li>
+        <li>花より団子 — thực dụng hơn lãng mạn</li>
+        <li>Dùng ngay trong hội thoại với tutor ngày hôm đó</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag">Văn hóa sâu</div>
+      <h3>Hiểu văn hóa = nói tự nhiên hơn</h3>
+      <ul>
+        <li>Đọc <strong>Kokoro (こころ)</strong> — Natsume Soseki: văn Nhật cổ điển</li>
+        <li>Xem NHK Documentary về lịch sử, văn hóa Nhật</li>
+        <li>Tìm hiểu: 本音 vs 建前、間 (ma)、侘び寂び (wabi-sabi)</li>
+        <li>Đọc manga yêu thích bằng tiếng Nhật gốc không dịch</li>
+        <li>Hiểu các meme, trend, humor của người Nhật trẻ</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FINAL CHALLENGE -->
+  <p class="section-sub">4. Final Challenge — Ngày 100</p>
+  <div class="block">
+    <div class="block-header">
+      <h3>Bài kiểm tra bản thân vào ngày 100</h3>
+      <span class="tag tag-red">Final test</span>
+    </div>
+    <div class="block-body">
+      <p><strong>Thử thách 1:</strong> Ghi âm bản thân nói về chủ đề tự chọn trong 10 phút không dừng bằng tiếng Nhật. Đăng lên HiNative hoặc nhờ tutor nhận xét.</p>
+      <p><strong>Thử thách 2:</strong> Đọc 1 bài xã luận Asahi Shimbun (editorial) dài 600–800 chữ. Tóm tắt lại trong 2 phút bằng miệng. Mục tiêu: làm trong 20 phút tổng cộng.</p>
+      <p><strong>Thử thách 3:</strong> Làm bộ đề N1 đầy đủ trong điều kiện thi thật (không tra từ điển, đúng thời gian). Nếu điểm ≥ 100/180 với mỗi phần ≥ 19: bạn sẵn sàng thi thật.</p>
+    </div>
+  </div>
+
+  <div class="milestones">
+    <h4>Mốc cuối hành trình — Ngày 100</h4>
+    <div class="milestone-list">
+      <span class="milestone-chip">Hội thoại tự nhiên mọi chủ đề ≥ 10 phút</span>
+      <span class="milestone-chip">Đọc báo Nhật không cần từ điển</span>
+      <span class="milestone-chip">Sẵn sàng thi N1</span>
+      <span class="milestone-chip">Suy nghĩ bằng tiếng Nhật 80% thời gian</span>
+      <span class="milestone-chip">Dùng thành ngữ tự nhiên trong hội thoại</span>
+      <span class="milestone-chip">Nghe radio/podcast Nhật hiểu 85%</span>
+      <span class="milestone-chip">Mock test N1 đạt điểm pass</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     DAILY SCHEDULE
+══════════════════════════════════════════ -->
+<div id="daily" class="section">
+  <div class="section-header">
+    <div class="section-num" style="opacity:0.15;">日</div>
+    <div class="section-meta">
+      <div class="section-days">Lịch hàng ngày · 3.5–4 giờ</div>
+      <div class="section-title">Một ngày học điển hình</div>
+      <div class="section-desc">Không cần học liên tục. Chia thành 4–5 khung giờ, kết hợp sinh hoạt hàng ngày. Nhất quán quan trọng hơn cường độ.</div>
+    </div>
+  </div>
+
+  <p class="section-sub">Lịch chi tiết theo từng giai đoạn</p>
+
+  <div class="block" style="margin-bottom:16px">
+    <div class="block-header">
+      <h3>Giai đoạn 1 — Ngày 1–30 (3 giờ/ngày)</h3>
+      <span class="tag tag-purple">Phase 1</span>
+    </div>
+    <table class="schedule">
+      <thead><tr><th>Thời gian</th><th>Hoạt động</th><th>Chi tiết</th><th>Thời lượng</th></tr></thead>
+      <tbody>
+        <tr><td class="time-cell">6:30 sáng</td><td class="act-cell">Anki review</td><td class="note-cell">Review thẻ cũ + học 20 thẻ mới. Làm trước khi check điện thoại.</td><td class="note-cell">15 phút</td></tr>
+        <tr><td class="time-cell">7:00 sáng</td><td class="act-cell">Ngữ pháp</td><td class="note-cell">Shin Kanzen Master N2/N1: học 5 mẫu, đặt câu ví dụ riêng cho mỗi mẫu</td><td class="note-cell">30 phút</td></tr>
+        <tr><td class="time-cell">Đi làm</td><td class="act-cell">Nghe thụ động</td><td class="note-cell">Teppei Podcast hoặc NHK Radio khi đi xe, đi bộ. Không cần chú ý 100%.</td><td class="note-cell">30–45 phút</td></tr>
+        <tr><td class="time-cell">19:00 tối</td><td class="act-cell">Shadowing</td><td class="note-cell">Sách Kikuchi 20 phút + 10 phút từ YouTube/drama. Ghi âm ít nhất 1 lần.</td><td class="note-cell">30 phút</td></tr>
+        <tr><td class="time-cell">19:30 tối</td><td class="act-cell">Đọc NHK Web Easy</td><td class="note-cell">1 bài tin tức, nghe audio đi kèm. Tóm tắt miệng sau khi đọc xong.</td><td class="note-cell">20 phút</td></tr>
+        <tr><td class="time-cell">21:00 tối</td><td class="act-cell">Hitorigoto + Nhật ký</td><td class="note-cell">Nói một mình 10 phút về ngày hôm nay. Viết 5–8 câu nhật ký, đăng HiNative.</td><td class="note-cell">25 phút</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="block" style="margin-bottom:16px">
+    <div class="block-header">
+      <h3>Giai đoạn 2 — Ngày 31–60 (3.5 giờ/ngày)</h3>
+      <span class="tag tag-green">Phase 2</span>
+    </div>
+    <table class="schedule">
+      <thead><tr><th>Thời gian</th><th>Hoạt động</th><th>Chi tiết</th><th>Thời lượng</th></tr></thead>
+      <tbody>
+        <tr><td class="time-cell">6:30 sáng</td><td class="act-cell">Anki + Ngữ pháp N1</td><td class="note-cell">Review Anki 15 phút + 5 mẫu ngữ pháp N1 mới. Dùng ngay trong câu thật.</td><td class="note-cell">30 phút</td></tr>
+        <tr><td class="time-cell">Đi làm</td><td class="act-cell">Nghe thụ động nâng cao</td><td class="note-cell">Teppei (not for beginners) hoặc podcast tiếng Nhật thuần 100%</td><td class="note-cell">45 phút</td></tr>
+        <tr><td class="time-cell">19:00 tối</td><td class="act-cell">iTalki (3 buổi/tuần)</td><td class="note-cell">Hội thoại 30–45 phút với tutor. Chuẩn bị chủ đề trước 15 phút.</td><td class="note-cell">45 phút</td></tr>
+        <tr><td class="time-cell">19:00 tối</td><td class="act-cell">Shadowing Drama (4 ngày còn lại)</td><td class="note-cell">Midnight Diner hoặc drama đề xuất. Shadowing 1 cảnh kỹ hơn là 10 cảnh qua loa.</td><td class="note-cell">30 phút</td></tr>
+        <tr><td class="time-cell">20:00 tối</td><td class="act-cell">Đọc báo</td><td class="note-cell">NHK Web Easy → Yahoo Japan News. Tóm tắt miệng sau khi đọc.</td><td class="note-cell">20 phút</td></tr>
+        <tr><td class="time-cell">21:00 tối</td><td class="act-cell">Nhật ký + Review</td><td class="note-cell">Viết 10 câu, đăng HiNative. Xem lại lỗi được sửa từ những ngày trước.</td><td class="note-cell">20 phút</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="block" style="margin-bottom:16px">
+    <div class="block-header">
+      <h3>Giai đoạn 3–4 — Ngày 61–100 (4 giờ/ngày)</h3>
+      <span class="tag tag-gold">Phase 3–4</span>
+    </div>
+    <table class="schedule">
+      <thead><tr><th>Thời gian</th><th>Hoạt động</th><th>Chi tiết</th><th>Thời lượng</th></tr></thead>
+      <tbody>
+        <tr><td class="time-cell">6:30 sáng</td><td class="act-cell">Anki + Báo sáng</td><td class="note-cell">Anki 15 phút. Đọc 1 bài Asahi/Mainichi ngắn với cà phê — như người Nhật thật.</td><td class="note-cell">30 phút</td></tr>
+        <tr><td class="time-cell">Đi làm</td><td class="act-cell">NHK Radio / Talk show clip</td><td class="note-cell">NHK Radio hoặc clip 10 phút từ talk show đã tải về. Nghe không subtitle.</td><td class="note-cell">45 phút</td></tr>
+        <tr><td class="time-cell">12:00 trưa</td><td class="act-cell">Pitch accent (15 phút)</td><td class="note-cell">Luyện 10 từ pitch accent mới theo Dogen. Nhỏ nhưng đều quan trọng hơn một buổi dài.</td><td class="note-cell">15 phút</td></tr>
+        <tr><td class="time-cell">19:00 tối</td><td class="act-cell">iTalki (5 buổi/tuần)</td><td class="note-cell">Thảo luận chủ đề phức tạp, nói ý kiến, role-play. 45–60 phút/buổi.</td><td class="note-cell">60 phút</td></tr>
+        <tr><td class="time-cell">20:30 tối</td><td class="act-cell">Đọc báo sâu</td><td class="note-cell">1 bài xã luận Asahi dài. Đọc × 2. Tóm tắt miệng. Thêm từ mới vào Anki.</td><td class="note-cell">30 phút</td></tr>
+        <tr><td class="time-cell">21:30 tối</td><td class="act-cell">Mock test / Thành ngữ / Review</td><td class="note-cell">Ngày thường: 2 thành ngữ mới. Cuối tuần: làm 1 phần đề thi N1 có giờ.</td><td class="note-cell">25 phút</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+  <p class="section-sub">4 nguyên tắc không thể phá vỡ</p>
+  <div class="tips">
+    <div class="tip">
+      <div class="tip-icon">🔥</div>
+      <div class="tip-text"><strong>Không bỏ ngày nào</strong>Nếu hôm nay bận: chỉ cần làm Anki + nghe 20 phút. Minimum viable day. Một ngày bỏ = mất đà cần 3 ngày để lấy lại.</div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">⚖️</div>
+      <div class="tip-text"><strong>Input:Output = 60:40</strong>Nhiều người học sai: 100% input, 0% output. Phải nói và viết đủ 40% thời gian thì mới biến kiến thức thành kỹ năng.</div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">📍</div>
+      <div class="tip-text"><strong>Chủ đề hoá từng tuần</strong>Tuần này chỉ nói về ăn uống → mua sắm → công việc. Học từ vựng theo cụm chủ đề nhớ lâu gấp 3 lần học rải rác.</div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">📊</div>
+      <div class="tip-text"><strong>Track tiến bộ hàng tuần</strong>Ghi âm 2 phút nói mỗi thứ Hai. Nghe lại so với tuần trước. Sự tiến bộ nghe được là động lực học tiếp tốt nhất.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     RESOURCES
+══════════════════════════════════════════ -->
+<div id="resources" class="section">
+  <div class="section-header">
+    <div class="section-num" style="opacity:0.15;">道</div>
+    <div class="section-meta">
+      <div class="section-days">Tài nguyên · Được chọn lọc kỹ</div>
+      <div class="section-title">Bộ công cụ hoàn chỉnh</div>
+      <div class="section-desc">Chỉ dùng những gì có trong danh sách này. Đừng tìm thêm — việc tìm tài nguyên mới thay vì học là "procrastination" phổ biến nhất.</div>
+    </div>
+  </div>
+
+  <div class="resource-group">
+    <h4>Ứng dụng — cài ngay hôm nay</h4>
+    <div class="resource-grid">
+      <div class="resource-item">
+        <div class="resource-name">Anki</div>
+        <div class="resource-type">Từ vựng · SRS</div>
+        <div class="resource-desc">Miễn phí trên Android/Desktop. iOS tốn phí. Deck đề xuất: Core 10k hoặc N1 Vocab by Frequency.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">iTalki</div>
+        <div class="resource-type">Hội thoại · Tutor</div>
+        <div class="resource-desc">Tìm community tutor ~$10–15/giờ. Professional tutor ~$20–35/giờ. Ưu tiên người Nhật bản địa.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">HiNative</div>
+        <div class="resource-type">Viết · Feedback</div>
+        <div class="resource-desc">Đăng câu/đoạn văn để người Nhật sửa. Miễn phí cơ bản là đủ. Trả lời nhanh, thường trong 1–2 giờ.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">Yomichan / Takoboto</div>
+        <div class="resource-type">Từ điển · Đọc</div>
+        <div class="resource-desc">Yomichan: extension Chrome hover-tra từ khi đọc web. Takoboto: app từ điển có pitch accent.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">Language Player</div>
+        <div class="resource-type">Nghe · Shadowing</div>
+        <div class="resource-desc">App chơi audio với tốc độ 0.5x–2x không biến dạng pitch. Dùng cho shadowing. Hoặc dùng VLC miễn phí.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">NHK Radio</div>
+        <div class="resource-type">Nghe · Miễn phí</div>
+        <div class="resource-desc">Phát thanh NHK 24/7 hoàn toàn miễn phí. Tin tức, văn hóa, giải trí. Tiếng Nhật chuẩn mực nhất.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="resource-group">
+    <h4>Sách giáo trình — mua một lần dùng cả lộ trình</h4>
+    <div class="resource-grid">
+      <div class="resource-item">
+        <div class="resource-name">Shin Kanzen Master N2 Ngữ pháp</div>
+        <div class="resource-type">Sách · Giai đoạn 1</div>
+        <div class="resource-desc">Ôn lại toàn bộ N2 trong 15 ngày đầu. Giải thích rõ ràng, nhiều ví dụ ngữ cảnh thật.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">Shin Kanzen Master N1 Ngữ pháp</div>
+        <div class="resource-type">Sách · Giai đoạn 1–3</div>
+        <div class="resource-desc">Học N1 từ ngày 16 đến ngày 80. Quyển chuẩn nhất cho N1 hiện nay.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">Shin Kanzen Master N1 Reading</div>
+        <div class="resource-type">Sách · Giai đoạn 3–4</div>
+        <div class="resource-desc">Luyện đọc hiểu N1. Dạy chiến lược đọc nhanh, không chỉ bài tập thuần túy.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">Shin Kanzen Master N1 Listening</div>
+        <div class="resource-type">Sách · Giai đoạn 4</div>
+        <div class="resource-desc">Luyện nghe N1. Phần 即時応答 đặc biệt quan trọng và hay rớt nhất.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">Shadowing: Let's Speak Japanese</div>
+        <div class="resource-type">Sách · Toàn bộ lộ trình</div>
+        <div class="resource-desc">Kikuchi Satoru. Quyển intermediate/advanced. Có CD/audio kèm. Xương sống của phần shadowing.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">JLPT Official Practice Workbook N1</div>
+        <div class="resource-type">Sách · Giai đoạn 4</div>
+        <div class="resource-desc">2 quyển do JLPT xuất bản. Đề gần nhất với đề thi thật. Mua cả 2 quyển.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="resource-group">
+    <h4>Podcast & Audio — nghe miễn phí mỗi ngày</h4>
+    <div class="resource-grid">
+      <div class="resource-item">
+        <div class="resource-name">Nihongo con Teppei for Beginners</div>
+        <div class="resource-type">Podcast · Giai đoạn 1–2</div>
+        <div class="resource-desc">Teppei nói chậm hơn cho người mới. Mỗi tập 10 phút. Không có tiếng Anh — tiếng Nhật 100%.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">Nihongo con Teppei</div>
+        <div class="resource-type">Podcast · Giai đoạn 2–4</div>
+        <div class="resource-desc">Tốc độ bình thường. Phiên bản nâng cao. Dùng khi đã quen với Teppei for Beginners.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">ゆる言語学ラジオ</div>
+        <div class="resource-type">Podcast · Giai đoạn 3–4</div>
+        <div class="resource-desc">Thảo luận về ngôn ngữ học, rất thú vị. Tiếng Nhật tự nhiên trình cao. YouTube + Podcast.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">コテンラジオ</div>
+        <div class="resource-type">Podcast · Giai đoạn 3–4</div>
+        <div class="resource-desc">Lịch sử, văn hóa nhân loại kể theo style Nhật Bản. Từ vựng phong phú, cách kể chuyện hay.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="resource-group">
+    <h4>Drama & Video — shadowing và nghe thụ động</h4>
+    <div class="resource-grid">
+      <div class="resource-item">
+        <div class="resource-name">深夜食堂 (Midnight Diner)</div>
+        <div class="resource-type">Drama · Giai đoạn 1–2</div>
+        <div class="resource-desc">Tiếng Nhật ấm áp, chậm, rõ. Lý tưởng để bắt đầu shadowing drama. Có trên Netflix.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">カルテット (Quartet)</div>
+        <div class="resource-type">Drama · Giai đoạn 2–3</div>
+        <div class="resource-desc">Tiếng Nhật tinh tế, nhiều cách diễn đạt hay và bất ngờ. Ngôn ngữ người trưởng thành.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">孤独のグルメ</div>
+        <div class="resource-type">Drama · Toàn bộ</div>
+        <div class="resource-desc">Monologue nội tâm phong phú. Học hitorigoto kiểu Nhật. Vừa học vừa xem đồ ăn đẹp.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">Dogen's Japanese Phonetics</div>
+        <div class="resource-type">YouTube · Pitch accent</div>
+        <div class="resource-desc">Series miễn phí trên YouTube về pitch accent. Rõ ràng, chi tiết nhất hiện có. Bắt đầu từ ep.1.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="resource-group">
+    <h4>Trang web đọc — bookmark ngay</h4>
+    <div class="resource-grid">
+      <div class="resource-item">
+        <div class="resource-name">NHK Web Easy</div>
+        <div class="resource-type">nhk.or.jp/ne</div>
+        <div class="resource-desc">Tin tức đơn giản hóa, có furigana, có audio. Điểm bắt đầu tốt nhất để đọc báo Nhật.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">Asahi Shimbun</div>
+        <div class="resource-type">asahi.com</div>
+        <div class="resource-desc">Báo uy tín nhất Nhật Bản. Đọc section Culture và Lifestyle trước khi sang News chính.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">Yahoo Japan News</div>
+        <div class="resource-type">news.yahoo.co.jp</div>
+        <div class="resource-desc">Đa dạng chủ đề. Bài ngắn, dễ đọc hơn Asahi. Lý tưởng để tập đọc nhanh hàng ngày.</div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-name">Mainichi Shimbun</div>
+        <div class="resource-type">mainichi.jp</div>
+        <div class="resource-desc">Cân bằng giữa tin chính trị và văn hóa. Văn phong chuẩn mực, từ vựng N1 phong phú.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<footer>
+  <p>100 Ngày Tiếng Nhật · N2 → N1 + Hội Thoại Tự Nhiên</p>
+  <p style="margin-top:6px; color:#3a3a3e;">継続は力なり — Kiên trì là sức mạnh</p>
+</footer>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx = ['overview','phase1','phase2','phase3','phase4','daily','resources'].indexOf(id);
+  document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+  window.scrollTo({ top: document.querySelector('nav').offsetTop - 10, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Ngày Xóa Mù Tiếng Anh — Từ Zero đến Giao Tiếp Tự Nhiên</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080c10;
+  --bg2: #0e1318;
+  --bg3: #141b22;
+  --bg4: #1a232c;
+  --border: #1e2a35;
+  --border2: #263545;
+  --text: #dde8f0;
+  --muted: #7a9ab0;
+  --dim: #435a6e;
+  --accent: #38b2f5;
+  --accent2: #7dd3fc;
+  --gold: #f0b429;
+  --green: #4ade80;
+  --red: #f87171;
+  --purple: #a78bfa;
+  --orange: #fb923c;
+  --font: 'Inter', sans-serif;
+  --font-display: 'Playfair Display', serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.7; min-height: 100vh; }
+
+/* HERO */
+.hero { padding: 80px 24px 64px; text-align: center; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+.hero::before { content: 'ENGLISH'; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font-family: var(--font-display); font-size: 180px; font-weight: 700; color: #0d1520; white-space: nowrap; user-select: none; z-index: 0; letter-spacing: -8px; }
+.hero-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.hero-badge { display: inline-block; background: #081420; border: 1px solid #1a3a55; color: var(--accent); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; padding: 5px 18px; border-radius: 2px; margin-bottom: 28px; }
+.hero h1 { font-family: var(--font-display); font-size: clamp(36px, 6vw, 62px); font-weight: 700; color: var(--text); line-height: 1.15; margin-bottom: 16px; }
+.hero h1 span { color: var(--accent); }
+.hero-sub { font-size: 15px; color: var(--muted); margin: 0 auto 44px; max-width: 480px; line-height: 1.8; }
+.hero-stats { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+.stat { text-align: center; }
+.stat-num { font-family: var(--font-display); font-size: 40px; font-weight: 700; color: var(--accent); display: block; line-height: 1; }
+.stat-label { font-size: 12px; color: var(--muted); margin-top: 5px; }
+
+/* NAV */
+nav { position: sticky; top: 0; z-index: 100; background: rgba(8,12,16,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 20px; }
+.nav-inner { max-width: 1060px; margin: 0 auto; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-btn { display: flex; align-items: center; gap: 8px; padding: 15px 18px; background: none; border: none; color: var(--dim); font-family: var(--font); font-size: 13px; cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.2s; }
+.nav-btn:hover { color: var(--text); }
+.nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+.nav-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* LAYOUT */
+.main { max-width: 1060px; margin: 0 auto; padding: 0 24px 100px; }
+.section { display: none; padding-top: 52px; animation: fadeIn 0.3s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+/* SECTION HEADER */
+.section-header { display: flex; align-items: flex-start; gap: 24px; margin-bottom: 44px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+.section-bg-num { font-family: var(--font-display); font-size: 72px; font-weight: 700; line-height: 1; flex-shrink: 0; opacity: 0.08; color: var(--accent); margin-top: -8px; }
+.section-meta { flex: 1; }
+.section-eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.section-title { font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--text); margin-bottom: 10px; line-height: 1.25; }
+.section-desc { font-size: 14px; color: var(--muted); max-width: 580px; line-height: 1.8; }
+
+/* CARDS */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 14px; }
+.g4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 14px; }
+@media (max-width: 720px) { .g2,.g3,.g4 { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .g3 { grid-template-columns: 1fr 1fr; } .g4 { grid-template-columns: 1fr 1fr; } }
+
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 22px; transition: border-color 0.2s; }
+.card:hover { border-color: var(--border2); }
+.card-eye { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.card-eye::before { content:''; display:inline-block; width:14px; height:1px; background: var(--accent); }
+.card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+.card p { font-size: 13px; color: var(--muted); line-height: 1.8; }
+.card ul { list-style: none; padding: 0; }
+.card ul li { font-size: 13px; color: var(--muted); padding: 5px 0; border-bottom: 1px solid var(--border); display: flex; gap: 8px; line-height: 1.6; }
+.card ul li:last-child { border-bottom: none; }
+.card ul li::before { content: '→'; color: var(--accent); flex-shrink: 0; font-size: 12px; margin-top: 2px; }
+
+.card-gold { background: #100e04; border-color: #2e2408; }
+.card-gold .card-eye { color: var(--gold); }
+.card-gold .card-eye::before { background: var(--gold); }
+.card-gold h3 { color: var(--gold); }
+
+.card-green { background: #061210; border-color: #0e2820; }
+.card-green .card-eye { color: var(--green); }
+.card-green .card-eye::before { background: var(--green); }
+.card-green h3 { color: var(--green); }
+
+.card-purple { background: #0e0c18; border-color: #1e1a30; }
+.card-purple .card-eye { color: var(--purple); }
+.card-purple .card-eye::before { background: var(--purple); }
+.card-purple h3 { color: var(--purple); }
+
+/* BLOCK */
+.block { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 14px; overflow: hidden; }
+.block-head { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.block-head h3 { font-size: 14px; font-weight: 600; color: var(--text); }
+.tag { font-size: 11px; padding: 3px 10px; border-radius: 3px; font-weight: 500; white-space: nowrap; }
+.tag-blue { background: #081828; color: var(--accent); border: 1px solid #0e3050; }
+.tag-gold { background: #181004; color: var(--gold); border: 1px solid #302008; }
+.tag-green { background: #061410; color: var(--green); border: 1px solid #0c2818; }
+.tag-red { background: #180808; color: var(--red); border: 1px solid #301010; }
+.tag-purple { background: #100c20; color: var(--purple); border: 1px solid #201838; }
+.tag-orange { background: #180c04; color: var(--orange); border: 1px solid #301808; }
+.block-body { padding: 20px; }
+.block-body p { font-size: 13px; color: var(--muted); line-height: 1.85; margin-bottom: 12px; }
+.block-body p:last-child { margin-bottom: 0; }
+.block-body strong { color: var(--text); }
+
+/* PHASE BAR */
+.phase-bar { display: flex; height: 5px; gap: 4px; margin-bottom: 44px; }
+.phase-seg { height: 100%; border-radius: 3px; }
+
+/* SUBSECTION LABEL */
+.sub-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin: 36px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+
+/* MILESTONE */
+.milestones { background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 22px; margin-top: 28px; }
+.milestones h4 { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.milestone-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.mc { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: #100e04; border: 1px solid #2a2008; border-radius: 3px; font-size: 12px; color: #f0d080; }
+.mc::before { content:'✓'; color: var(--green); font-size: 11px; }
+
+/* SCHEDULE TABLE */
+.sched { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sched th { text-align: left; padding: 10px 14px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); border-bottom: 1px solid var(--border); font-weight: 500; }
+.sched td { padding: 13px 14px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+.sched tr:last-child td { border-bottom: none; }
+.sched tr:hover td { background: var(--bg3); }
+.tc { color: var(--accent); font-weight: 500; white-space: nowrap; }
+.ac { color: var(--text); font-weight: 500; }
+.nc { color: var(--muted); }
+.dur { color: var(--dim); white-space: nowrap; }
+
+/* WEEK GRID */
+.wgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+@media (max-width:600px) { .wgrid { grid-template-columns: 1fr; } }
+.wi { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 5px 5px 0; padding: 14px 16px; }
+.wi-label { font-size: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+.wi-title { font-size: 14px; color: var(--text); font-weight: 600; margin-bottom: 4px; }
+.wi-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* TIPS GRID */
+.tips { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+@media (max-width:600px) { .tips { grid-template-columns: 1fr; } }
+.tip { display: flex; gap: 14px; padding: 16px; background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; }
+.tip-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.tip-body strong { display: block; font-size: 14px; color: var(--text); margin-bottom: 4px; }
+.tip-body p { font-size: 13px; color: var(--muted); line-height: 1.65; margin: 0; }
+
+/* QUOTE */
+.eq { font-family: var(--font-display); font-size: 20px; color: var(--accent); padding: 18px 22px; border-left: 3px solid var(--accent); background: #060e18; margin: 8px 0 28px; border-radius: 0 5px 5px 0; line-height: 1.5; }
+.eq-sub { font-family: var(--font); font-size: 12px; color: var(--muted); margin-top: 6px; font-style: italic; }
+
+/* PHONICS TABLE */
+.ptable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ptable th { padding: 10px 14px; font-size: 11px; text-align: left; color: var(--dim); border-bottom: 1px solid var(--border); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
+.ptable td { padding: 11px 14px; border-bottom: 1px solid var(--border); }
+.ptable tr:last-child td { border-bottom: none; }
+.ptable tr:hover td { background: var(--bg3); }
+.sym { color: var(--accent); font-size: 15px; font-weight: 600; }
+.word { color: var(--text); font-weight: 500; }
+.viet { color: var(--muted); font-size: 12px; }
+
+/* RESOURCE SECTION */
+.rgroup { margin-bottom: 32px; }
+.rgroup h4 { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.ri { background: var(--bg2); border: 1px solid var(--border); border-radius: 5px; padding: 14px; transition: border-color 0.2s; }
+.ri:hover { border-color: var(--border2); }
+.ri-name { font-size: 14px; color: var(--text); font-weight: 600; margin-bottom: 3px; }
+.ri-type { font-size: 11px; color: var(--accent); margin-bottom: 7px; }
+.ri-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* PROGRESS LEVELS */
+.levels { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
+.level { flex: 1; padding: 16px; border-right: 1px solid var(--border); }
+.level:last-child { border-right: none; }
+.level-num { font-size: 11px; color: var(--dim); margin-bottom: 6px; }
+.level-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.level-desc { font-size: 12px; color: var(--muted); }
+@media (max-width:600px) { .levels { flex-direction: column; } .level { border-right: none; border-bottom: 1px solid var(--border); } .level:last-child { border-bottom: none; } }
+
+/* DIVIDER */
+.divider { height: 1px; background: var(--border); margin: 32px 0; }
+
+/* BIG NUMBER */
+.bignums { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 36px; }
+@media (max-width:600px) { .bignums { grid-template-columns: 1fr 1fr; } }
+.bignum-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 18px; text-align: center; }
+.bignum { font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1; margin-bottom: 6px; }
+.bignum-label { font-size: 12px; color: var(--muted); }
+
+/* VOCAB TOPIC GRID */
+.vt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 8px; margin-bottom: 14px; }
+.vt { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 10px 14px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.vt-icon { font-size: 16px; }
+
+/* FOOTER */
+footer { text-align: center; padding: 44px 24px; border-top: 1px solid var(--border); font-size: 12px; color: var(--dim); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Lộ trình học tiếng Anh từ Zero</div>
+    <h1>100 Ngày<br><span>Xóa Mù Tiếng Anh</span></h1>
+    <p class="hero-sub">Từ hoàn toàn không biết gì đến nói lưu loát trong sinh hoạt, du lịch, công việc. Nghe nói tự nhiên như người bản ngữ.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">100</span><div class="stat-label">Ngày</div></div>
+      <div class="stat"><span class="stat-num">3–4h</span><div class="stat-label">Mỗi ngày</div></div>
+      <div class="stat"><span class="stat-num">A2→B2</span><div class="stat-label">Mục tiêu CEFR</div></div>
+      <div class="stat"><span class="stat-num">🗣️</span><div class="stat-label">Focus nói</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="show('overview')"><div class="nav-dot" style="background:#555"></div>Tổng quan</button>
+    <button class="nav-btn" onclick="show('phase1')"><div class="nav-dot" style="background:#f87171"></div>Giai đoạn 1 · Ngày 1–25</button>
+    <button class="nav-btn" onclick="show('phase2')"><div class="nav-dot" style="background:#fb923c"></div>Giai đoạn 2 · Ngày 26–50</button>
+    <button class="nav-btn" onclick="show('phase3')"><div class="nav-dot" style="background:#38b2f5"></div>Giai đoạn 3 · Ngày 51–75</button>
+    <button class="nav-btn" onclick="show('phase4')"><div class="nav-dot" style="background:#4ade80"></div>Giai đoạn 4 · Ngày 76–100</button>
+    <button class="nav-btn" onclick="show('daily')"><div class="nav-dot" style="background:#a78bfa"></div>Lịch hàng ngày</button>
+    <button class="nav-btn" onclick="show('resources')"><div class="nav-dot" style="background:#555"></div>Tài nguyên</button>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ══════════ OVERVIEW ══════════ -->
+<div id="overview" class="section active">
+  <div class="section-header">
+    <div class="section-bg-num">0</div>
+    <div class="section-meta">
+      <div class="section-eyebrow">Tổng quan · 100 ngày</div>
+      <div class="section-title">Bức tranh toàn cảnh</div>
+      <div class="section-desc">Hiểu rõ lộ trình trước khi bắt đầu — học từ đâu, học cái gì trước, kỳ vọng thực tế sau 100 ngày là gì.</div>
+    </div>
+  </div>
+
+  <div class="bignums">
+    <div class="bignum-card"><div class="bignum" style="color:#f87171">25</div><div class="bignum-label">Ngày nền tảng</div></div>
+    <div class="bignum-card"><div class="bignum" style="color:#fb923c">25</div><div class="bignum-label">Ngày xây hội thoại</div></div>
+    <div class="bignum-card"><div class="bignum" style="color:#38b2f5">25</div><div class="bignum-label">Ngày nâng tốc độ</div></div>
+    <div class="bignum-card"><div class="bignum" style="color:#4ade80">25</div><div class="bignum-label">Ngày thực chiến</div></div>
+  </div>
+
+  <div class="phase-bar">
+    <div class="phase-seg" style="flex:25;background:#f87171"></div>
+    <div class="phase-seg" style="flex:25;background:#fb923c"></div>
+    <div class="phase-seg" style="flex:25;background:#38b2f5"></div>
+    <div class="phase-seg" style="flex:25;background:#4ade80"></div>
+  </div>
+
+  <div class="sub-label">4 giai đoạn học</div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-eye" style="color:#f87171;">Giai đoạn 1 · Ngày 1–25</div>
+      <h3>Nền tảng âm thanh & từ vựng sống còn</h3>
+      <p>Học bảng phiên âm IPA, 44 âm tiếng Anh, 500 từ vựng thiết yếu nhất, cấu trúc câu cơ bản. Xây nền nghe và phát âm đúng từ đầu — sai ở đây sẽ sai mãi mãi sau này.</p>
+    </div>
+    <div class="card">
+      <div class="card-eye" style="color:#fb923c;">Giai đoạn 2 · Ngày 26–50</div>
+      <h3>Hội thoại cơ bản & ngữ pháp thực dụng</h3>
+      <p>Luyện nói các tình huống thiết yếu: giới thiệu, mua hàng, hỏi đường, đặt đồ ăn. Ngữ pháp dùng thật — không học thuộc lòng quy tắc mà học qua ví dụ sống.</p>
+    </div>
+    <div class="card">
+      <div class="card-eye" style="color:#38b2f5;">Giai đoạn 3 · Ngày 51–75</div>
+      <h3>Tăng tốc — Nghe nói tự nhiên hơn</h3>
+      <p>Luyện connected speech (tiếng Anh nói nhanh), shadowing podcast/series, mở rộng vốn từ theo chủ đề công việc và cuộc sống, bắt đầu nói chuyện với người bản ngữ thật.</p>
+    </div>
+    <div class="card">
+      <div class="card-eye" style="color:#4ade80;">Giai đoạn 4 · Ngày 76–100</div>
+      <h3>Thực chiến — Thoải mái mọi tình huống</h3>
+      <p>Du lịch, công việc, cuộc sống hàng ngày — dùng tiếng Anh không cần nghĩ. Luyện intonation nâng cao, idioms, small talk tự nhiên như người bản ngữ.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sub-label">Kỳ vọng thực tế sau 100 ngày</div>
+
+  <div class="levels">
+    <div class="level">
+      <div class="level-num">Nghe</div>
+      <div class="level-name" style="color:#38b2f5">80–85%</div>
+      <div class="level-desc">Hiểu người bản ngữ nói tốc độ bình thường khi nói về chủ đề quen</div>
+    </div>
+    <div class="level">
+      <div class="level-num">Nói</div>
+      <div class="level-name" style="color:#4ade80">Tự tin</div>
+      <div class="level-desc">Nói được mọi tình huống sinh hoạt, du lịch, công việc không bị tắc</div>
+    </div>
+    <div class="level">
+      <div class="level-num">Đọc</div>
+      <div class="level-name" style="color:#fb923c">B1–B2</div>
+      <div class="level-desc">Đọc hiểu email, tin tức, bài viết thông thường không cần từ điển nhiều</div>
+    </div>
+    <div class="level">
+      <div class="level-num">Viết</div>
+      <div class="level-name" style="color:#f87171">B1</div>
+      <div class="level-desc">Viết email công việc, nhắn tin, mô tả bản thân mạch lạc rõ ràng</div>
+    </div>
+  </div>
+
+  <div class="sub-label">Triết lý học — tại sao lộ trình này khác sách giáo khoa</div>
+  <div class="tips">
+    <div class="tip">
+      <div class="tip-icon">👂</div>
+      <div class="tip-body"><strong>Nghe trước, nói theo — như trẻ em</strong><p>Trẻ em nghe hàng nghìn giờ trước khi nói được. Não học ngôn ngữ qua âm thanh, không phải qua ngữ pháp. Mỗi ngày phải có ít nhất 1 giờ input âm thanh — đây là điều số một.</p></div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🗣️</div>
+      <div class="tip-body"><strong>Nói to, nói nhiều, nói sai cũng được</strong><p>Sợ sai là kẻ thù số một của người học tiếng Anh Việt Nam. Nói sai 100 lần rồi sửa vẫn tốt hơn không nói vì sợ sai. Output tạo ra fluency, không phải học thuộc.</p></div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🎯</div>
+      <div class="tip-body"><strong>Ngữ pháp học qua câu, không qua quy tắc</strong><p>"I go to school" nhớ tự nhiên hơn "chủ ngữ + động từ số nhiều + tân ngữ". Học 10 câu mẫu có ích hơn học 10 quy tắc ngữ pháp. Não người không nói chuyện bằng quy tắc.</p></div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🔁</div>
+      <div class="tip-body"><strong>Lặp lại có hệ thống (SRS)</strong><p>Anki + Spaced Repetition là khoa học não bộ — xem lại từ đúng lúc não sắp quên. 20 từ mỗi ngày × 100 ngày = 2000 từ không bao giờ quên. Đây là vũ khí bí mật.</p></div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🎬</div>
+      <div class="tip-body"><strong>Học từ nội dung thật, không phải sách giáo khoa</strong><p>Series Netflix, podcast, YouTube thật — đây là tiếng Anh người bản ngữ thực sự dùng. Sách giáo khoa dạy "How do you do?" — người thật nói "Hey, what's up?"</p></div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">📅</div>
+      <div class="tip-body"><strong>Đều đặn quan trọng hơn cường độ</strong><p>3 giờ mỗi ngày × 100 ngày = 300 giờ. Khoa học ngôn ngữ cho thấy 300 giờ chất lượng đủ để đạt B1–B2. Nhưng 20 giờ học nhồi cuối tuần không bằng 1 giờ mỗi ngày.</p></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sub-label">14 nhóm chủ đề hội thoại theo tuần</div>
+  <div class="wgrid">
+    <div class="wi"><div class="wi-label">Tuần 1–2</div><div class="wi-title">Giới thiệu bản thân</div><div class="wi-body">Tên, tuổi, quốc tịch, nghề nghiệp, sở thích. Nice to meet you!</div></div>
+    <div class="wi"><div class="wi-label">Tuần 3–4</div><div class="wi-title">Số, thời gian, màu sắc</div><div class="wi-body">Đếm, ngày tháng, giờ giấc, màu sắc, kích cỡ, mô tả cơ bản</div></div>
+    <div class="wi"><div class="wi-label">Tuần 5–6</div><div class="wi-title">Mua sắm & tiền bạc</div><div class="wi-body">How much? I'd like to buy... Do you have...? Cash or card?</div></div>
+    <div class="wi"><div class="wi-label">Tuần 7–8</div><div class="wi-title">Ăn uống & nhà hàng</div><div class="wi-body">Gọi món, khen đồ ăn, dị ứng thực phẩm, thanh toán</div></div>
+    <div class="wi"><div class="wi-label">Tuần 9</div><div class="wi-title">Di chuyển & hỏi đường</div><div class="wi-body">Airport, taxi, hỏi đường, phương tiện, đặt phòng khách sạn</div></div>
+    <div class="wi"><div class="wi-label">Tuần 10</div><div class="wi-title">Sức khỏe & khẩn cấp</div><div class="wi-body">Triệu chứng, đi khám, nhà thuốc, trường hợp khẩn cấp</div></div>
+    <div class="wi"><div class="wi-label">Tuần 11</div><div class="wi-title">Công việc & văn phòng</div><div class="wi-body">Meeting, email, trình bày, đề xuất ý kiến, team work</div></div>
+    <div class="wi"><div class="wi-label">Tuần 12</div><div class="wi-title">Điện thoại & online</div><div class="wi-body">Gọi điện, video call, email, mạng xã hội, hỗ trợ kỹ thuật</div></div>
+    <div class="wi"><div class="wi-label">Tuần 13</div><div class="wi-title">Small talk & xã giao</div><div class="wi-body">Thời tiết, cuối tuần, kế hoạch, compliment, chitchat</div></div>
+    <div class="wi"><div class="wi-label">Tuần 14</div><div class="wi-title">Kể chuyện & chia sẻ</div><div class="wi-body">Kể sự kiện quá khứ, chia sẻ ý kiến, diễn đạt cảm xúc sâu</div></div>
+  </div>
+</div>
+
+
+<!-- ══════════ PHASE 1 ══════════ -->
+<div id="phase1" class="section">
+  <div class="section-header">
+    <div class="section-bg-num" style="color:#f87171">1</div>
+    <div class="section-meta">
+      <div class="section-eyebrow" style="color:#f87171">Giai đoạn 1 · Ngày 1–25</div>
+      <div class="section-title">Nền tảng âm thanh & từ vựng sống còn</div>
+      <div class="section-desc">Giai đoạn quan trọng nhất. Sai ở đây sẽ sai cả đời. Học đúng phát âm từ ngày đầu tiên, xây hệ thống từ vựng thiết yếu, làm quen với nhịp điệu tiếng Anh.</div>
+    </div>
+  </div>
+
+  <div class="eq">
+    "The beginning is the most important part of the work."<br>
+    <div class="eq-sub">— Plato · Khởi đầu đúng hướng quyết định toàn bộ hành trình</div>
+  </div>
+
+  <!-- PHONICS -->
+  <div class="sub-label">1. Phát âm & IPA — Học đúng từ ngày đầu tiên</div>
+  <div class="block">
+    <div class="block-head"><h3>Tại sao phải học IPA trước khi học từ vựng?</h3><span class="tag tag-red">Bắt buộc — không bỏ qua</span></div>
+    <div class="block-body">
+      <p>Tiếng Anh có <strong>44 âm thanh (phonemes)</strong> nhưng chỉ có 26 chữ cái — nghĩa là chữ viết KHÔNG phản ánh cách đọc. "Read" đọc là /riːd/ hoặc /rɛd/ tùy ngữ cảnh. "Tough", "through", "though", "thought" — 4 từ tận cùng "ough" đọc 4 cách hoàn toàn khác nhau.</p>
+      <p>Người Việt Nam hay mắc lỗi: đọc tiếng Anh theo kiểu đọc từng chữ cái tiếng Việt. Kết quả: phát âm sai, người bản ngữ không hiểu. <strong>5 ngày đầu tiên dành hoàn toàn cho phát âm</strong> — đây là khoản đầu tư tốt nhất của cả lộ trình.</p>
+      <p><strong>Tài nguyên:</strong> App Sounds Right (Cambridge) — miễn phí, nghe từng âm bằng giọng thật. YouTube channel "Rachel's English" — giải thích phát âm rõ nhất trên mạng. Luyện mỗi âm 10 phút, ghi âm, nghe lại.</p>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="block">
+      <div class="block-head"><h3>20 âm nguyên âm tiếng Anh</h3><span class="tag tag-blue">Vowels</span></div>
+      <div class="block-body" style="padding:0">
+        <table class="ptable">
+          <thead><tr><th>IPA</th><th>Ví dụ</th><th>Gần giống âm Việt</th></tr></thead>
+          <tbody>
+            <tr><td class="sym">/iː/</td><td class="word">see, tea, me</td><td class="viet">như "i" dài trong "mĩ"</td></tr>
+            <tr><td class="sym">/ɪ/</td><td class="word">sit, bit, fish</td><td class="viet">như "i" ngắn, lưỡi thấp hơn</td></tr>
+            <tr><td class="sym">/e/</td><td class="word">bed, red, said</td><td class="viet">như "e" trong "em"</td></tr>
+            <tr><td class="sym">/æ/</td><td class="word">cat, hat, bad</td><td class="viet">giữa "a" và "e", há miệng to</td></tr>
+            <tr><td class="sym">/ɑː/</td><td class="word">car, far, father</td><td class="viet">như "a" dài trong "ba"</td></tr>
+            <tr><td class="sym">/ɒ/</td><td class="word">hot, lot, dog</td><td class="viet">như "o" ngắn, miệng tròn</td></tr>
+            <tr><td class="sym">/ɔː/</td><td class="word">door, more, saw</td><td class="viet">như "o" dài, môi tròn</td></tr>
+            <tr><td class="sym">/ʊ/</td><td class="word">book, cook, put</td><td class="viet">như "u" ngắn, lưỡi thấp</td></tr>
+            <tr><td class="sym">/uː/</td><td class="word">food, school, too</td><td class="viet">như "u" dài trong "mùa"</td></tr>
+            <tr><td class="sym">/ʌ/</td><td class="word">cup, bus, love</td><td class="viet">không có trong tiếng Việt — giữa "a" và "â"</td></tr>
+            <tr><td class="sym">/ɜː/</td><td class="word">bird, word, her</td><td class="viet">không có — như "ơ" nhưng không tròn môi</td></tr>
+            <tr><td class="sym">/ə/</td><td class="word">about, the, banana</td><td class="viet">âm trung tính, hay nhất trong tiếng Anh</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-head"><h3>24 âm phụ âm quan trọng nhất</h3><span class="tag tag-blue">Consonants</span></div>
+      <div class="block-body" style="padding:0">
+        <table class="ptable">
+          <thead><tr><th>IPA</th><th>Ví dụ</th><th>Lưu ý người Việt</th></tr></thead>
+          <tbody>
+            <tr><td class="sym">/θ/</td><td class="word">think, three, bath</td><td class="viet">lưỡi kẹp giữa 2 răng, thổi hơi — KHÔNG đọc là "t" hay "f"</td></tr>
+            <tr><td class="sym">/ð/</td><td class="word">the, this, mother</td><td class="viet">lưỡi kẹp răng, có rung — KHÔNG đọc là "d" hay "z"</td></tr>
+            <tr><td class="sym">/v/</td><td class="word">very, love, give</td><td class="viet">răng cắn môi dưới, có rung — người Việt hay đọc là "b"</td></tr>
+            <tr><td class="sym">/w/</td><td class="word">water, wait, wine</td><td class="viet">môi tròn thổi ra — KHÔNG phải "u" hay "qu"</td></tr>
+            <tr><td class="sym">/r/</td><td class="word">red, right, try</td><td class="viet">lưỡi cong về sau, không chạm vòm — khác hoàn toàn "r" Việt</td></tr>
+            <tr><td class="sym">/l/</td><td class="word">love, tell, feel</td><td class="viet">đầu lưỡi chạm sau răng trên — cuối từ PHẢI phát âm</td></tr>
+            <tr><td class="sym">/ŋ/</td><td class="word">sing, ring, long</td><td class="viet">như "ng" tiếng Việt — không thêm /g/ sau</td></tr>
+            <tr><td class="sym">/ʃ/</td><td class="word">she, fish, nation</td><td class="viet">như "sh" — KHÔNG phải "s"</td></tr>
+            <tr><td class="sym">/tʃ/</td><td class="word">chair, watch, each</td><td class="viet">như "ch" tiếng Việt miền Nam</td></tr>
+            <tr><td class="sym">/dʒ/</td><td class="word">judge, age, gym</td><td class="viet">như /tʃ/ nhưng có rung</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 500 TỪ -->
+  <div class="sub-label">2. 500 từ vựng sống còn — Học trong 25 ngày</div>
+  <div class="block">
+    <div class="block-head"><h3>Chiến lược từ vựng — 20 từ/ngày qua Anki</h3><span class="tag tag-gold">Vocabulary core</span></div>
+    <div class="block-body">
+      <p><strong>Oxford 3000</strong> là danh sách 3000 từ phổ biến nhất tiếng Anh do Oxford University Press biên soạn. 500 từ đầu tiên của list này xuất hiện trong <strong>80% mọi hội thoại tiếng Anh thường ngày</strong>. Học 500 từ này trước — không học từ nào khác.</p>
+      <p><strong>Cách học từ đúng:</strong> Mỗi từ phải kèm: (1) phát âm IPA — nghe qua Forvo, (2) ví dụ câu thật, (3) hình ảnh nếu được. Đừng học từ đơn lẻ — học trong cụm từ: "make a decision" (không chỉ "decision"), "take a break" (không chỉ "break").</p>
+      <p><strong>Anki deck đề xuất:</strong> "English Vocabulary in Use Pre-Intermediate" hoặc tự tạo deck từ Oxford 3000 list (tải miễn phí tại oxfordlearnersdictionaries.com).</p>
+    </div>
+  </div>
+
+  <div class="sub-label">Nhóm từ vựng theo chủ đề — 25 ngày đầu</div>
+  <div class="vt-grid">
+    <div class="vt"><span class="vt-icon">👋</span>Chào hỏi & xã giao</div>
+    <div class="vt"><span class="vt-icon">🔢</span>Số & đếm (1–1000)</div>
+    <div class="vt"><span class="vt-icon">📅</span>Ngày, tháng, thứ</div>
+    <div class="vt"><span class="vt-icon">🕐</span>Thời gian & giờ</div>
+    <div class="vt"><span class="vt-icon">🎨</span>Màu sắc & mô tả</div>
+    <div class="vt"><span class="vt-icon">👨‍👩‍👧</span>Gia đình & quan hệ</div>
+    <div class="vt"><span class="vt-icon">🏠</span>Nhà cửa & đồ vật</div>
+    <div class="vt"><span class="vt-icon">🍜</span>Đồ ăn & uống</div>
+    <div class="vt"><span class="vt-icon">🚗</span>Giao thông & địa điểm</div>
+    <div class="vt"><span class="vt-icon">💼</span>Công việc cơ bản</div>
+    <div class="vt"><span class="vt-icon">🌤️</span>Thời tiết</div>
+    <div class="vt"><span class="vt-icon">💊</span>Sức khỏe cơ bản</div>
+  </div>
+
+  <!-- NGỮ PHÁP -->
+  <div class="sub-label">3. Ngữ pháp thực dụng — Không học thuộc quy tắc</div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-eye">Ngày 1–10 · Câu cơ bản</div>
+      <h3>5 cấu trúc câu đầu tiên</h3>
+      <ul>
+        <li><strong>I am / You are / He is</strong> — động từ "to be": I am Vietnamese. She is a teacher.</li>
+        <li><strong>I have / She has</strong> — sở hữu: I have a phone. He has a car.</li>
+        <li><strong>I like / I want / I need</strong> — động từ thông dụng nhất</li>
+        <li><strong>Câu hỏi Yes/No:</strong> Are you...? Do you...? Is she...?</li>
+        <li><strong>Câu phủ định:</strong> I am not... / I don't... / She doesn't...</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-eye">Ngày 11–25 · Mở rộng</div>
+      <h3>Thêm 5 cấu trúc nữa</h3>
+      <ul>
+        <li><strong>Present Simple:</strong> I go to work every day. She works in an office.</li>
+        <li><strong>Present Continuous:</strong> I am eating now. They are talking.</li>
+        <li><strong>Past Simple:</strong> I went to the store. She called me yesterday.</li>
+        <li><strong>Câu hỏi Wh-:</strong> What, Where, When, Who, How, Why</li>
+        <li><strong>Modals:</strong> Can you...? Could you...? I would like... May I...?</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- NGHE -->
+  <div class="sub-label">4. Nghe — Bắt đầu input từ ngày 1</div>
+  <div class="g3">
+    <div class="card">
+      <div class="card-eye">Ngày 1–10</div>
+      <h3>Slow English Podcast</h3>
+      <p>Podcast dành cho người mới học — nói chậm, rõ, chủ đề đơn giản. "ESL Pod" hoặc "BBC Learning English 6 Minute English". Nghe khi đi lại, không cần chú ý 100%.</p>
+    </div>
+    <div class="card">
+      <div class="card-eye">Ngày 11–20</div>
+      <h3>YouTube — Visual + Audio</h3>
+      <p>"English with Lucy" hoặc "VOA Learning English" — có phụ đề tiếng Anh, vừa nghe vừa đọc. Đừng bật phụ đề tiếng Việt — não sẽ đọc Việt thay vì nghe Anh.</p>
+    </div>
+    <div class="card">
+      <div class="card-eye">Ngày 21–25</div>
+      <h3>Phim hoạt hình & sitcom đơn giản</h3>
+      <p>"Peppa Pig" (dành cho trẻ em nhưng rất hiệu quả cho người mới), "Friends" tập đầu với sub tiếng Anh. Đừng xấu hổ — phương pháp này hiệu quả đã được chứng minh.</p>
+    </div>
+  </div>
+
+  <!-- SHADOWING -->
+  <div class="sub-label">5. Shadowing cơ bản — Bắt chước từ ngày đầu</div>
+  <div class="block">
+    <div class="block-head"><h3>Shadowing — Kỹ thuật học nói hiệu quả nhất cho người mới</h3><span class="tag tag-green">Speaking foundation</span></div>
+    <div class="block-body">
+      <p>Shadowing là bắt chước y chang âm thanh người bản ngữ — không chỉ từ mà cả nhịp, cao thấp, liên kết giữa các từ. Với người mới, bắt đầu bằng câu ngắn 5–8 từ từ ESL podcast hoặc YouTube.</p>
+      <p><strong>Quy trình 15 phút/ngày:</strong> (1) Nghe câu 2–3 lần, không nhìn text. (2) Nghe lại, đọc theo nhẩm trong miệng (mumbling). (3) Nghe lần 3, nói to theo y chang. (4) Ghi âm lại, nghe so sánh. Đừng cầu kỳ — bất kỳ câu tiếng Anh nào bạn nghe thích đều có thể shadow.</p>
+      <p><strong>Giai đoạn 1: shadow câu đơn giản</strong> từ "English with Lucy" hoặc "BBC Learning English". Mỗi ngày 3–5 câu mới, shadow kỹ từng câu. Chất lượng quan trọng hơn số lượng.</p>
+    </div>
+  </div>
+
+  <div class="milestones">
+    <h4>Mốc cuối giai đoạn 1 — Ngày 25</h4>
+    <div class="milestone-list">
+      <div class="mc">Phát âm đúng 40/44 âm cơ bản</div>
+      <div class="mc">Biết 500 từ vựng thiết yếu</div>
+      <div class="mc">Tự giới thiệu bản thân 1 phút</div>
+      <div class="mc">Hiểu slow English podcast 50%</div>
+      <div class="mc">Đặt và trả lời câu hỏi cơ bản</div>
+      <div class="mc">Đọc được văn bản A1 không từ điển</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ PHASE 2 ══════════ -->
+<div id="phase2" class="section">
+  <div class="section-header">
+    <div class="section-bg-num" style="color:#fb923c">2</div>
+    <div class="section-meta">
+      <div class="section-eyebrow" style="color:#fb923c">Giai đoạn 2 · Ngày 26–50</div>
+      <div class="section-title">Hội thoại thực tế — Nói được mọi tình huống cơ bản</div>
+      <div class="section-desc">Luyện các tình huống thực tế trong cuộc sống: mua sắm, ăn uống, đi lại, hỏi đường, giao tiếp xã hội. Bắt đầu nói chuyện với người thật lần đầu tiên.</div>
+    </div>
+  </div>
+
+  <div class="eq">
+    "You don't learn to walk by following rules. You learn by doing and falling over."<br>
+    <div class="eq-sub">— Richard Branson · Học nói không phải bằng cách học quy tắc, mà bằng cách nói và vấp ngã</div>
+  </div>
+
+  <!-- TÌNH HUỐNG -->
+  <div class="sub-label">1. Phrasebook — 200 câu sẵn sàng dùng ngay</div>
+  <div class="block">
+    <div class="block-head"><h3>Học câu mẫu — không dịch, nhớ như một khối</h3><span class="tag tag-orange">Phrase memorization</span></div>
+    <div class="block-body">
+      <p>Thay vì xây câu từ ngữ pháp, hãy học cả câu như một đơn vị — giống học bài hát. Não người bản ngữ không nghĩ "chủ ngữ + động từ + tân ngữ" — họ nhớ cụm: "Could you please...?", "I was wondering if...", "That sounds great!".</p>
+      <p><strong>Phương pháp:</strong> Mỗi ngày học 8 câu mẫu theo tình huống của tuần đó. Đọc to 10 lần, ghi âm, dùng ngay trong ngày hôm đó với ít nhất 1 người hoặc nói to 1 mình.</p>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-eye">Tình huống 1 · Ngày 26–30</div>
+      <h3>Mua sắm & shopping</h3>
+      <ul>
+        <li>Excuse me, how much is this?</li>
+        <li>Do you have this in a smaller/larger size?</li>
+        <li>I'll take this one, please.</li>
+        <li>Can I pay by credit card?</li>
+        <li>Do you have a discount / sale?</li>
+        <li>Can I get a receipt, please?</li>
+        <li>I'd like to return / exchange this.</li>
+        <li>Just looking, thanks! (khi không muốn bị hỏi)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-eye">Tình huống 2 · Ngày 31–35</div>
+      <h3>Nhà hàng & ăn uống</h3>
+      <ul>
+        <li>A table for two, please.</li>
+        <li>Could I see the menu?</li>
+        <li>I'd like to order... / What do you recommend?</li>
+        <li>I'm allergic to... / I'm vegetarian.</li>
+        <li>Could you make it less spicy?</li>
+        <li>Could we get the check / bill, please?</li>
+        <li>Is service included? / Keep the change.</li>
+        <li>It's delicious! / Compliments to the chef.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-eye">Tình huống 3 · Ngày 36–40</div>
+      <h3>Di chuyển & hỏi đường</h3>
+      <ul>
+        <li>Excuse me, how do I get to...?</li>
+        <li>Is it far from here? / How long does it take?</li>
+        <li>Turn left/right at the traffic lights.</li>
+        <li>Take the subway / bus number...</li>
+        <li>I'm lost. Can you help me?</li>
+        <li>Could you call me a taxi / Grab?</li>
+        <li>I'd like to go to... (to the driver)</li>
+        <li>I have a reservation. (khách sạn)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-eye">Tình huống 4 · Ngày 41–45</div>
+      <h3>Small talk & xã giao</h3>
+      <ul>
+        <li>Hi! How are you? / I'm doing great, thanks!</li>
+        <li>Nice to meet you! / Likewise!</li>
+        <li>What do you do for a living?</li>
+        <li>Where are you from? / I'm from Vietnam.</li>
+        <li>This weather is crazy, right?</li>
+        <li>Have you been here before?</li>
+        <li>What do you like to do in your free time?</li>
+        <li>It was great talking to you! Take care!</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-eye">Tình huống 5 · Ngày 46–50</div>
+      <h3>Sức khỏe & khẩn cấp</h3>
+      <ul>
+        <li>I don't feel well. / I feel sick.</li>
+        <li>I have a headache / stomachache / fever.</li>
+        <li>I need to see a doctor.</li>
+        <li>Do you have any painkillers?</li>
+        <li>Call an ambulance! / I need help!</li>
+        <li>I'm allergic to penicillin.</li>
+        <li>Is there a hospital nearby?</li>
+        <li>I have travel insurance.</li>
+      </ul>
+    </div>
+    <div class="card card-gold">
+      <div class="card-eye">Câu "cứu nguy" · Dùng mọi lúc</div>
+      <h3>Khi không hiểu hoặc bí từ</h3>
+      <ul>
+        <li>Sorry, could you repeat that? (Nói lại được không?)</li>
+        <li>Could you speak more slowly, please?</li>
+        <li>Sorry, I don't understand. Can you write it?</li>
+        <li>What does "____" mean?</li>
+        <li>How do you say "___" in English?</li>
+        <li>I'm still learning English, please be patient!</li>
+        <li>Let me think for a second... (khi cần thời gian)</li>
+        <li>What I mean is... / In other words...</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ITALKI -->
+  <div class="sub-label">2. Luyện nói với người thật — Bắt đầu từ ngày 31</div>
+  <div class="block">
+    <div class="block-head"><h3>iTalki / Cambly — Nói với người bản ngữ 3 buổi/tuần</h3><span class="tag tag-green">Speaking practice</span></div>
+    <div class="block-body">
+      <p>Đây là bước nhiều người sợ nhất — và cũng là bước quan trọng nhất. Không có cách nào cải thiện nói mà không cần nói với người thật. Đừng chờ "đủ giỏi" — bắt đầu từ ngày 31 dù chỉ biết 500 từ.</p>
+      <p><strong>Cambly</strong> cho phép bắt đầu ngay lập tức, 24/7, không cần đặt lịch trước. Tutor Mỹ/Úc/Anh nói chuyện bình thường. Giá ~$10–15/giờ. <strong>iTalki</strong> có community tutor rẻ hơn, có thể tìm người trao đổi ngôn ngữ miễn phí (họ học tiếng Việt, bạn học tiếng Anh).</p>
+      <p><strong>Chuẩn bị cho buổi đầu tiên:</strong> Viết ra 5 câu giới thiệu bản thân. Viết ra 3 chủ đề muốn nói. Nếu bí từ: nói vòng quanh, dùng câu "cứu nguy" ở trên, hoặc dùng từ tiếng Anh đơn giản hơn để giải thích.</p>
+    </div>
+  </div>
+
+  <!-- NGỮ PHÁP MỞ RỘNG -->
+  <div class="sub-label">3. Ngữ pháp thực dụng — Học qua câu thật</div>
+  <div class="g3">
+    <div class="card">
+      <div class="card-eye">Thì quan trọng nhất</div>
+      <h3>Past Simple & Future</h3>
+      <ul>
+        <li><strong>Past:</strong> I went, she called, they ate — học irregular verbs top 50</li>
+        <li><strong>Future (will):</strong> I will call you tomorrow.</li>
+        <li><strong>Future (going to):</strong> I'm going to travel next month.</li>
+        <li>Không cần học hết 12 thì — 3 thì này đủ cho 90% hội thoại</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-eye">Câu hỏi & phủ định</div>
+      <h3>Đặt câu hỏi tự nhiên</h3>
+      <ul>
+        <li>Wh- questions: What did you do? Where did you go?</li>
+        <li>How + adj: How long? How often? How much?</li>
+        <li>Tag questions: It's cold, isn't it? You like it, don't you?</li>
+        <li>Indirect: I was wondering if you could...</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-eye">Cụm từ kết nối</div>
+      <h3>Nói câu dài tự nhiên hơn</h3>
+      <ul>
+        <li><strong>Thêm thông tin:</strong> also, and, as well as, not only...but also</li>
+        <li><strong>Tương phản:</strong> but, however, although, even though</li>
+        <li><strong>Kết quả:</strong> so, therefore, that's why, because of this</li>
+        <li><strong>Ví dụ:</strong> for example, like, such as, for instance</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- NGHE NÂNG CẤP -->
+  <div class="sub-label">4. Nghe — Tăng cường độ và độ khó</div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-eye">Ngày 26–40</div>
+      <h3>Ted-Ed & TED Talks ngắn</h3>
+      <ul>
+        <li>TED-Ed: animation + giọng đọc rõ, chậm vừa — lý tưởng cho trình này</li>
+        <li>Chọn video 3–5 phút về chủ đề bạn thích (không phải chủ đề khó)</li>
+        <li>Lần 1: nghe không sub. Lần 2: sub tiếng Anh. Lần 3: không sub lại</li>
+        <li>Ghi ra 5 từ/cụm từ hay → thêm vào Anki</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-eye">Ngày 41–50</div>
+      <h3>Series Netflix — Friends / Modern Family</h3>
+      <ul>
+        <li>Friends: tiếng Anh Mỹ chuẩn, rõ, chủ đề đời thường — cổ điển nhất để học</li>
+        <li>Modern Family: gia đình hiện đại, nhiều slang mới hơn</li>
+        <li>Bắt đầu với sub tiếng Anh, dần bỏ sub khi quen</li>
+        <li>Shadow 2–3 câu hay từ mỗi tập — đây là kho tài nguyên vô tận</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="milestones">
+    <h4>Mốc cuối giai đoạn 2 — Ngày 50</h4>
+    <div class="milestone-list">
+      <div class="mc">Xử lý được 5 tình huống thực tế tự tin</div>
+      <div class="mc">Nói chuyện 15 phút với người bản ngữ</div>
+      <div class="mc">Biết 1000 từ vựng</div>
+      <div class="mc">Hiểu TED-Ed 70% không sub</div>
+      <div class="mc">Viết email đơn giản không lỗi ngữ pháp cơ bản</div>
+      <div class="mc">Không cần câu "cứu nguy" quá thường xuyên</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ PHASE 3 ══════════ -->
+<div id="phase3" class="section">
+  <div class="section-header">
+    <div class="section-bg-num" style="color:#38b2f5">3</div>
+    <div class="section-meta">
+      <div class="section-eyebrow" style="color:#38b2f5">Giai đoạn 3 · Ngày 51–75</div>
+      <div class="section-title">Tăng tốc — Nghe nói tự nhiên như người thật</div>
+      <div class="section-desc">Phá vỡ rào cản nghe — luyện connected speech, giảm phụ thuộc sub, tăng tốc độ nói và phản ứng, mở rộng từ vựng công việc và văn hóa.</div>
+    </div>
+  </div>
+
+  <div class="eq">
+    "The more that you read, the more things you will know. The more that you learn, the more places you'll go."<br>
+    <div class="eq-sub">— Dr. Seuss · Và với tiếng Anh: the more you speak, the more doors will open.</div>
+  </div>
+
+  <!-- CONNECTED SPEECH -->
+  <div class="sub-label">1. Connected Speech — Tại sao nghe người thật rất khó</div>
+  <div class="block">
+    <div class="block-head"><h3>Người bản ngữ không nói từng từ một — họ nối tất cả lại</h3><span class="tag tag-blue">Listening breakthrough</span></div>
+    <div class="block-body">
+      <p>Đây là lý do lớn nhất khiến người học cảm thấy "nghe người Mỹ nói không hiểu gì" dù đọc text thì hiểu hết. Người bản ngữ dùng các kỹ thuật nói nhanh mà không ai dạy trong sách:</p>
+      <p><strong>Linking (Nối âm):</strong> "turn it off" → "tur-ni-toff" · "an apple" → "a-napple" · "I love it" → "I-lu-vit"</p>
+      <p><strong>Reduction (Giảm âm):</strong> "going to" → "gonna" · "want to" → "wanna" · "have to" → "hafta" · "kind of" → "kinda" · "a lot of" → "a lotta"</p>
+      <p><strong>Elision (Bỏ âm):</strong> "next day" → "nex day" · "most common" → "mos common" · "last time" → "las time"</p>
+      <p><strong>Cách luyện:</strong> Dùng YouTube channel "Rachel's English" và "English with Greg" — họ giải thích chi tiết từng hiện tượng. Sau đó xem phim/series và chú ý bắt gặp những hiện tượng này. Shadowing phim chính là luyện connected speech.</p>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card card-purple">
+      <div class="card-eye">Gonna / Wanna / Gotta</div>
+      <h3>Top reductions cần biết</h3>
+      <ul>
+        <li>going to → gonna ("I'm gonna eat")</li>
+        <li>want to → wanna ("Do you wanna go?")</li>
+        <li>got to / have got to → gotta ("I gotta leave")</li>
+        <li>kind of → kinda ("It's kinda weird")</li>
+        <li>sort of → sorta ("I sorta like it")</li>
+        <li>out of → outta ("I'm outta here")</li>
+        <li>a lot of → a lotta ("I eat a lotta rice")</li>
+        <li>don't know → dunno ("I dunno why")</li>
+      </ul>
+    </div>
+    <div class="card card-purple">
+      <div class="card-eye">Contractions hay bỏ sót</div>
+      <h3>Viết vs Nói</h3>
+      <ul>
+        <li>I would → I'd ("I'd love to")</li>
+        <li>I have → I've ("I've been there")</li>
+        <li>should have → should've ("should've told me")</li>
+        <li>would have → would've ("would've been great")</li>
+        <li>could have → could've</li>
+        <li>is not → isn't / are not → aren't</li>
+        <li>will not → won't / cannot → can't</li>
+        <li>do not → don't / does not → doesn't</li>
+      </ul>
+    </div>
+    <div class="card card-purple">
+      <div class="card-eye">Filler words — tiếng Anh thật</div>
+      <h3>Từ đệm khi nói</h3>
+      <ul>
+        <li>Well... / So... / You know... (bắt đầu câu)</li>
+        <li>I mean... (giải thích lại)</li>
+        <li>Like... (rất phổ biến người trẻ Mỹ)</li>
+        <li>Basically... / Actually... (thực ra là)</li>
+        <li>To be honest... / Honestly... (thành thật mà nói)</li>
+        <li>Let me think... / Let me see... (cần thời gian)</li>
+        <li>That being said... / Having said that...</li>
+        <li>Anyway... / Moving on... (chuyển chủ đề)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SHADOWING NÂNG CAO -->
+  <div class="sub-label">2. Shadowing nâng cao — Podcast và Series thật</div>
+  <div class="block">
+    <div class="block-head"><h3>Kỹ thuật shadowing cấp độ trung — không sub, tốc độ thật</h3><span class="tag tag-blue">Advanced shadowing</span></div>
+    <div class="block-body">
+      <p>Giai đoạn này, shadowing không còn từ sách giáo khoa nữa — mà từ nội dung thật: podcast, series, phim. Mục tiêu: bắt chước được connected speech, nhịp điệu, intonation của người bản ngữ thật.</p>
+      <p><strong>Quy trình shadowing cấp độ 2 (30 phút/ngày):</strong> Chọn đoạn 30–60 giây. Nghe 5 lần liên tiếp. Shadow không nhìn text — cố gắng theo kịp kể cả chỗ không nghe rõ. Nghe lại bản gốc → tìm chỗ khác biệt → sửa → shadow lại. Ghi âm bản shadow → nghe so sánh với gốc.</p>
+      <p><strong>Nội dung đề xuất giai đoạn 3:</strong> "The Daily" (NYT podcast — tin tức đời thường, tốc độ tự nhiên), "Conan O'Brien Needs a Friend" (hài, thân thiện, nhiều slang), "How I Built This" (chuyện kinh doanh, từ vựng công việc).</p>
+    </div>
+  </div>
+
+  <!-- TỪ VỰNG NÂNG CAO -->
+  <div class="sub-label">3. Từ vựng chuyên sâu — Công việc & Idioms</div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-eye">Business English · Ngày 51–65</div>
+      <h3>Tiếng Anh công việc thiết yếu</h3>
+      <ul>
+        <li><strong>Email:</strong> I am writing to... / Please find attached... / Looking forward to hearing from you...</li>
+        <li><strong>Meeting:</strong> Shall we get started? / I'd like to add... / To summarize...</li>
+        <li><strong>Đề xuất:</strong> How about...? / What if we...? / I suggest that...</li>
+        <li><strong>Đồng ý/Không đồng ý:</strong> I totally agree / That's a valid point, but... / I see it differently...</li>
+        <li><strong>Deadline:</strong> When is the deadline? / I'll have it ready by...</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-eye">Top 50 Idioms · Ngày 66–75</div>
+      <h3>Thành ngữ người bản ngữ dùng hàng ngày</h3>
+      <ul>
+        <li>"Hit the nail on the head" — đúng trọng tâm</li>
+        <li>"Break the ice" — phá vỡ không khí ngại ngùng</li>
+        <li>"Bite the bullet" — chấp nhận và đối mặt</li>
+        <li>"Under the weather" — không khỏe</li>
+        <li>"Piece of cake" — dễ như ăn bánh</li>
+        <li>"Cost an arm and a leg" — rất đắt</li>
+        <li>"Once in a blue moon" — rất hiếm</li>
+        <li>"Spill the beans" — tiết lộ bí mật</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- INTONATION -->
+  <div class="sub-label">4. Intonation — Cao thấp như người bản ngữ</div>
+  <div class="block">
+    <div class="block-head"><h3>Ngữ điệu — điều phân biệt tiếng Anh "sách vở" và tiếng Anh thật</h3><span class="tag tag-orange">Intonation</span></div>
+    <div class="block-body">
+      <p>Người Việt nói tiếng Anh thường đều đều, không lên xuống — nghe rất "robot". Người bản ngữ dùng intonation để: nhấn mạnh từ quan trọng, thể hiện cảm xúc, phân biệt câu hỏi và câu kể.</p>
+      <p><strong>3 pattern cơ bản:</strong> Câu kể → giọng đi xuống ở cuối. Câu hỏi Yes/No → giọng đi lên ở cuối. Câu hỏi Wh- → giọng đi xuống ở cuối. "Are you COMING?" (nhấn coming = tò mò) vs "Are YOU coming?" (nhấn you = ngạc nhiên).</p>
+      <p><strong>Cách luyện:</strong> Xem talk show (Jimmy Fallon, Ellen) và chú ý cách host nhấn mạnh từ. Ghi âm bản thân → so sánh với gốc → điều chỉnh. Đây là phần khó nhất nhưng tạo ra sự khác biệt lớn nhất trong cách nghe tự nhiên.</p>
+    </div>
+  </div>
+
+  <div class="milestones">
+    <h4>Mốc cuối giai đoạn 3 — Ngày 75</h4>
+    <div class="milestone-list">
+      <div class="mc">Nghe podcast thật hiểu 70% không sub</div>
+      <div class="mc">Nhận ra và hiểu "gonna/wanna/gotta"</div>
+      <div class="mc">Nói chuyện 30 phút không tắc</div>
+      <div class="mc">Biết 1500 từ vựng + 50 idioms</div>
+      <div class="mc">Viết email công việc tự tin</div>
+      <div class="mc">Intonation tự nhiên hơn rõ rệt</div>
+      <div class="mc">Xem Friends không sub hiểu 60%</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ PHASE 4 ══════════ -->
+<div id="phase4" class="section">
+  <div class="section-header">
+    <div class="section-bg-num" style="color:#4ade80">4</div>
+    <div class="section-meta">
+      <div class="section-eyebrow" style="color:#4ade80">Giai đoạn 4 · Ngày 76–100</div>
+      <div class="section-title">Thực chiến — Thoải mái mọi tình huống</div>
+      <div class="section-desc">Giai đoạn hoàn thiện — tiếng Anh trở thành công cụ sống, không còn là "môn học". Nói tự nhiên, phản ứng nhanh, dùng được mọi tình huống thực tế.</div>
+    </div>
+  </div>
+
+  <div class="eq">
+    "Fluency is not about speaking perfectly. It's about communicating effectively."<br>
+    <div class="eq-sub">— Nói lưu loát không phải nói hoàn hảo — mà là giao tiếp hiệu quả</div>
+  </div>
+
+  <!-- FULL IMMERSION -->
+  <div class="sub-label">1. Full Immersion — Sống trong tiếng Anh</div>
+  <div class="block">
+    <div class="block-head"><h3>Chuyển toàn bộ cuộc sống sang tiếng Anh</h3><span class="tag tag-green">Total immersion</span></div>
+    <div class="block-body">
+      <p>Từ ngày 76: đổi điện thoại, máy tính, đồng hồ thông minh sang tiếng Anh. Đọc tin tức bằng tiếng Anh (BBC, CNN, Reuters). Xem YouTube tiếng Anh thay vì tiếng Việt cho những chủ đề bạn thích.</p>
+      <p>Khi gặp tình huống hàng ngày — đặt đồ ăn trên app, đọc nhãn sản phẩm, lên kế hoạch — hãy tự nói bằng tiếng Anh trong đầu trước. Nếu gặp người nói tiếng Anh: chủ động nói chuyện, đừng né.</p>
+      <p><strong>Tăng iTalki lên 5 buổi/tuần, 45–60 phút/buổi.</strong> Bắt đầu nói về chủ đề phức tạp: ý kiến về tin tức, kể chuyện dài, thảo luận quan điểm. Ghi âm mỗi buổi, nghe lại để tự nhận lỗi.</p>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="card">
+      <div class="card-eye">Du lịch thực chiến</div>
+      <h3>Tình huống du lịch nâng cao</h3>
+      <ul>
+        <li>Check-in sân bay, hải quan, nhập cảnh</li>
+        <li>Phàn nàn về phòng khách sạn lịch sự</li>
+        <li>Mặc cả tại chợ/cửa hàng</li>
+        <li>Gọi cứu thương, báo cảnh sát</li>
+        <li>Làm bảo hiểm du lịch, mất đồ</li>
+        <li>Đặt tour, hỏi về điểm tham quan</li>
+        <li>Kết bạn với du khách nước ngoài</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-eye">Công việc nâng cao</div>
+      <h3>Tiếng Anh chuyên nghiệp</h3>
+      <ul>
+        <li>Phỏng vấn xin việc bằng tiếng Anh</li>
+        <li>Thuyết trình trước nhóm (presentation)</li>
+        <li>Negotiation — thương lượng, đàm phán</li>
+        <li>Networking — giao lưu, xây quan hệ</li>
+        <li>Conference call — họp qua điện thoại</li>
+        <li>Performance review — đánh giá kết quả</li>
+        <li>Report writing — viết báo cáo</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-eye">Văn hóa & Humor</div>
+      <h3>Hiểu văn hóa = nói tự nhiên hơn</h3>
+      <ul>
+        <li>Sarcasm Anh/Mỹ — hay bị hiểu nhầm</li>
+        <li>American vs British slang khác nhau thế nào</li>
+        <li>Pop culture references: movies, music, sports</li>
+        <li>Cách làm compliment tự nhiên</li>
+        <li>Taboo topics — không nên hỏi gì người Mỹ/Anh</li>
+        <li>Cách từ chối lịch sự mà thẳng thắn</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ADVANCED SPEAKING -->
+  <div class="sub-label">2. Nói nâng cao — Storytelling & Opinion</div>
+  <div class="block">
+    <div class="block-head"><h3>Kể chuyện và chia sẻ ý kiến — cấp độ tự nhiên</h3><span class="tag tag-green">Fluency level</span></div>
+    <div class="block-body">
+      <p>Người bản ngữ không chỉ nói câu đơn — họ kể chuyện, dẫn dắt, làm người nghe hứng thú. Đây là kỹ năng cuối cùng cần học.</p>
+      <p><strong>Cấu trúc kể chuyện đơn giản:</strong> "So this one time... / The other day... (mở đầu) → ... and I was like... / and suddenly... (diễn biến) → ... and the thing is... / the crazy part was... (đỉnh điểm) → ... and in the end... / long story short... (kết)."</p>
+      <p><strong>Chia sẻ ý kiến tự nhiên:</strong> "Personally, I think..." / "From my perspective..." / "I have mixed feelings about..." / "On one hand... on the other hand..." / "The way I see it..." — những cụm này làm bạn nghe như người bản ngữ thật sự.</p>
+    </div>
+  </div>
+
+  <!-- ACCENT -->
+  <div class="sub-label">3. Accent Reduction — Phát âm gần với bản ngữ</div>
+  <div class="block">
+    <div class="block-head"><h3>Giảm "Vietnamese accent" — không phải xóa, mà là cải thiện độ rõ</h3><span class="tag tag-blue">Accent training</span></div>
+    <div class="block-body">
+      <p>Mục tiêu không phải nói như người Mỹ 100% — mà là nói đủ rõ để người bản ngữ hiểu không cần đoán. Có accent nhẹ là hoàn toàn bình thường và chấp nhận được. Nhiều người nổi tiếng có accent mà vẫn rất thành công: Arnold Schwarzenegger, Jackie Chan, Elon Musk.</p>
+      <p><strong>4 điểm người Việt hay sai nhất:</strong> (1) Cuối từ — "map" không phải "ma", "bed" không phải "be", phải phát âm phụ âm cuối. (2) Âm /v/ — không phải "b": "very" không phải "bery". (3) Âm /θ/ và /ð/ — lưỡi kẹp răng. (4) Word stress — "PREsent" (danh từ) vs "preSENT" (động từ).</p>
+      <p><strong>Tài nguyên:</strong> "Pronunciation with Emma" (YouTube), app ELSA Speak (AI chấm điểm phát âm realtime — rất hiệu quả). Luyện 15 phút/ngày tập trung vào 1 âm duy nhất.</p>
+    </div>
+  </div>
+
+  <!-- FINAL CHALLENGE -->
+  <div class="sub-label">4. Final Challenge — Ngày 100</div>
+  <div class="g2">
+    <div class="card card-green">
+      <div class="card-eye">Thử thách nói</div>
+      <h3>Self-recording test</h3>
+      <ul>
+        <li>Ghi âm bản thân nói 5 phút về chủ đề tự chọn — không chuẩn bị trước</li>
+        <li>Nhờ tutor trên iTalki nhận xét sau</li>
+        <li>So sánh với bản ghi âm ngày 1 — sự khác biệt sẽ khiến bạn không tin vào tai mình</li>
+        <li>Tiêu chí: nói được 5 phút không dừng quá 3 lần</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <div class="card-eye">Thử thách thực tế</div>
+      <h3>Real-world test</h3>
+      <ul>
+        <li>Gọi điện đặt chỗ hoặc hỏi thông tin bằng tiếng Anh (không chat text)</li>
+        <li>Xem 1 tập podcast hoàn toàn không sub — tóm tắt được nội dung</li>
+        <li>Viết 1 email công việc hoặc 1 bài review trên TripAdvisor bằng tiếng Anh</li>
+        <li>Nói chuyện 30 phút liên tục với người bản ngữ về chủ đề tự nhiên</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="milestones">
+    <h4>Mốc ngày 100 — Bạn đã đạt được</h4>
+    <div class="milestone-list">
+      <div class="mc">Hội thoại tự tin mọi tình huống sinh hoạt</div>
+      <div class="mc">Du lịch một mình không cần người phiên dịch</div>
+      <div class="mc">Họp và làm việc bằng tiếng Anh được</div>
+      <div class="mc">Nghe podcast không sub hiểu 80%</div>
+      <div class="mc">Xem series không sub hiểu 70%</div>
+      <div class="mc">Biết 2000+ từ vựng thực dụng</div>
+      <div class="mc">Viết email công việc không cần Google Translate</div>
+      <div class="mc">Trình độ CEFR B1–B2</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ DAILY SCHEDULE ══════════ -->
+<div id="daily" class="section">
+  <div class="section-header">
+    <div class="section-bg-num" style="color:#a78bfa">日</div>
+    <div class="section-meta">
+      <div class="section-eyebrow" style="color:#a78bfa">Lịch hàng ngày · 3–4 giờ</div>
+      <div class="section-title">Một ngày học điển hình</div>
+      <div class="section-desc">Không cần học liên tục. Chia nhỏ vào các khung giờ trong ngày. Đều đặn hàng ngày quan trọng hơn học dồn cuối tuần.</div>
+    </div>
+  </div>
+
+  <div class="sub-label">Lịch theo từng giai đoạn</div>
+
+  <div class="block" style="margin-bottom:16px">
+    <div class="block-head"><h3>Giai đoạn 1 — Ngày 1–25 · 3 giờ/ngày</h3><span class="tag tag-red">Phase 1</span></div>
+    <table class="sched">
+      <thead><tr><th>Thời gian</th><th>Hoạt động</th><th>Chi tiết cụ thể</th><th>Thời lượng</th></tr></thead>
+      <tbody>
+        <tr><td class="tc">6:30 sáng</td><td class="ac">Phát âm + Anki</td><td class="nc">Luyện 3–5 âm IPA với app Sounds Right. Sau đó review Anki 15 phút, học 20 từ mới. Làm trước khi mở mạng xã hội.</td><td class="dur">30 phút</td></tr>
+        <tr><td class="tc">Đi làm</td><td class="ac">Nghe thụ động</td><td class="nc">ESL Pod hoặc BBC 6 Minute English khi đi xe, đi bộ. Không cần hiểu hết — quan trọng là tai quen với nhịp tiếng Anh.</td><td class="dur">30–45 phút</td></tr>
+        <tr><td class="tc">12:00 trưa</td><td class="ac">Từ vựng chủ đề</td><td class="nc">Học 10 từ theo chủ đề tuần — đọc to 5 lần mỗi từ, viết câu ví dụ ngắn. Làm trong lúc ăn trưa nếu ăn một mình.</td><td class="dur">15 phút</td></tr>
+        <tr><td class="tc">19:00 tối</td><td class="ac">Ngữ pháp + Shadowing</td><td class="nc">Học 1–2 cấu trúc câu mới (15 phút) → shadow 5–8 câu từ ESL podcast (15 phút). Ghi âm lại để nghe sáng hôm sau.</td><td class="dur">30 phút</td></tr>
+        <tr><td class="tc">20:00 tối</td><td class="ac">Xem video tiếng Anh</td><td class="nc">YouTube English with Lucy hoặc TED-Ed 10–15 phút. Sub tiếng Anh. Viết ra 3–5 câu hay vào sổ.</td><td class="dur">20 phút</td></tr>
+        <tr><td class="tc">21:00 tối</td><td class="ac">Luyện nói + Review</td><td class="nc">Tự giới thiệu bản thân, mô tả ngày hôm nay bằng tiếng Anh to (10 phút). Xem lại sổ từ vựng tuần này (5 phút).</td><td class="dur">15 phút</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="block" style="margin-bottom:16px">
+    <div class="block-head"><h3>Giai đoạn 2 — Ngày 26–50 · 3.5 giờ/ngày</h3><span class="tag tag-orange">Phase 2</span></div>
+    <table class="sched">
+      <thead><tr><th>Thời gian</th><th>Hoạt động</th><th>Chi tiết cụ thể</th><th>Thời lượng</th></tr></thead>
+      <tbody>
+        <tr><td class="tc">6:30 sáng</td><td class="ac">Anki + Phrasebook</td><td class="nc">Anki review 15 phút. Sau đó đọc to 8 câu mẫu của ngày hôm đó 5 lần mỗi câu — ghi âm lại.</td><td class="dur">30 phút</td></tr>
+        <tr><td class="tc">Đi làm</td><td class="ac">Podcast tự nhiên hơn</td><td class="nc">TED-Ed hoặc "6 Minute English BBC" — chủ đề thú vị. Lần đầu nghe chủ động, đoán từ không biết qua ngữ cảnh.</td><td class="dur">45 phút</td></tr>
+        <tr><td class="tc">19:00 tối</td><td class="ac">iTalki (3 buổi/tuần)</td><td class="nc">Hội thoại 30 phút về tình huống thực tế của tuần đó. Chuẩn bị câu mẫu trước 10 phút. Ghi âm buổi học.</td><td class="dur">40 phút</td></tr>
+        <tr><td class="tc">19:00 tối</td><td class="ac">Shadowing series (4 ngày còn lại)</td><td class="nc">Friends hoặc Modern Family — shadow 3–5 câu thoại hay mỗi ngày. Cùng tone, cùng nhịp, cùng cảm xúc.</td><td class="dur">30 phút</td></tr>
+        <tr><td class="tc">20:30 tối</td><td class="ac">Đọc tiếng Anh</td><td class="nc">BBC Learning English website — đọc 1 bài ngắn. Dùng extension Readlang tra từ mới. Thêm từ hay vào Anki.</td><td class="dur">20 phút</td></tr>
+        <tr><td class="tc">21:15 tối</td><td class="ac">Review + Nói 1 mình</td><td class="nc">Kể lại ngày hôm nay bằng tiếng Anh 5 phút. Dùng ít nhất 3 câu mẫu mới học trong tuần.</td><td class="dur">15 phút</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="block" style="margin-bottom:16px">
+    <div class="block-head"><h3>Giai đoạn 3–4 — Ngày 51–100 · 4 giờ/ngày</h3><span class="tag tag-green">Phase 3–4</span></div>
+    <table class="sched">
+      <thead><tr><th>Thời gian</th><th>Hoạt động</th><th>Chi tiết cụ thể</th><th>Thời lượng</th></tr></thead>
+      <tbody>
+        <tr><td class="tc">6:30 sáng</td><td class="ac">Anki + Đọc tin tức</td><td class="nc">Anki 10 phút. Đọc 1 bài BBC/CNN ngắn với cà phê — như người bản ngữ bắt đầu ngày. Không tra quá 5 từ.</td><td class="dur">25 phút</td></tr>
+        <tr><td class="tc">Đi làm</td><td class="ac">Podcast tốc độ thật</td><td class="nc">"The Daily" (NYT) hoặc "How I Built This". Không sub, tốc độ bình thường. Chú ý connected speech.</td><td class="dur">45 phút</td></tr>
+        <tr><td class="tc">12:00 trưa</td><td class="ac">ELSA Speak (phát âm)</td><td class="nc">App AI chấm phát âm realtime — luyện 15 phút/ngày, tập trung 1 âm duy nhất theo lịch tuần.</td><td class="dur">15 phút</td></tr>
+        <tr><td class="tc">19:00 tối</td><td class="ac">iTalki (5 buổi/tuần)</td><td class="nc">Thảo luận chủ đề phức tạp, storytelling, chia sẻ ý kiến. 45–60 phút. Yêu cầu feedback về intonation.</td><td class="dur">60 phút</td></tr>
+        <tr><td class="tc">20:30 tối</td><td class="ac">Shadowing podcast/series</td><td class="nc">30 phút shadow nội dung thật không sub. Tập trung vào connected speech và intonation.</td><td class="dur">30 phút</td></tr>
+        <tr><td class="tc">21:30 tối</td><td class="ac">Idioms + Viết</td><td class="nc">2 idioms mới (dùng ngay trong câu). Viết 5–8 câu về ngày hôm nay — email style hoặc journal style.</td><td class="dur">20 phút</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sub-label">5 nguyên tắc không thể phá vỡ</div>
+  <div class="tips">
+    <div class="tip">
+      <div class="tip-icon">🔥</div>
+      <div class="tip-body"><strong>Không bỏ ngày nào — minimum 30 phút</strong><p>Nếu hôm nay cực kỳ bận: chỉ cần làm Anki (15 phút) + nghe podcast trên đường (20 phút). Không có lý do gì để bỏ hoàn toàn. Đà học quan trọng hơn cường độ.</p></div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🎧</div>
+      <div class="tip-body"><strong>1 giờ input âm thanh mỗi ngày — không thương lượng</strong><p>Đây là điều kiện tiên quyết để nghe hiểu tốt. Kết hợp: nghe chủ động (30 phút) + nghe thụ động khi di chuyển (30 phút). Tai phải được tiếp xúc tiếng Anh mỗi ngày.</p></div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">📵</div>
+      <div class="tip-body"><strong>Không dùng Google Translate khi nghe/nói</strong><p>Khi nói chuyện với người thật: dùng câu cứu nguy, vòng quanh, từ đơn giản hơn. Đừng dừng lại dịch — não học từ áp lực thật, không phải từ từ điển.</p></div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🎙️</div>
+      <div class="tip-body"><strong>Ghi âm bản thân mỗi tuần</strong><p>Mỗi thứ Hai: ghi âm 2 phút nói về bất kỳ chủ đề gì. Sau 100 ngày, nghe lại từ ngày đầu — sự tiến bộ nghe được là động lực học tiếp tốt nhất trên đời.</p></div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🌍</div>
+      <div class="tip-body"><strong>Tìm môi trường tiếng Anh thật xung quanh</strong><p>Ở Nagoya: có nhiều expat và du lịch nước ngoài. International cafe, language exchange events, volunteering với người nước ngoài. Tiếng Anh thật ngoài đời tốt gấp 10 lần trên app.</p></div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">😎</div>
+      <div class="tip-body"><strong>Chấp nhận accent — tập trung vào clarity</strong><p>Accent Việt trong tiếng Anh là bình thường và không có gì xấu hổ. Mục tiêu: nói đủ rõ để người bản ngữ hiểu ngay lần đầu, không cần đoán. Không cần nghe như người Mỹ 100%.</p></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ RESOURCES ══════════ -->
+<div id="resources" class="section">
+  <div class="section-header">
+    <div class="section-bg-num" style="opacity:0.08">R</div>
+    <div class="section-meta">
+      <div class="section-eyebrow">Tài nguyên · Được chọn lọc kỹ</div>
+      <div class="section-title">Bộ công cụ hoàn chỉnh</div>
+      <div class="section-desc">Chỉ dùng những thứ trong danh sách này. Tìm tài nguyên mới thay vì học là hình thức trì hoãn (procrastination) phổ biến nhất của người học tiếng Anh.</div>
+    </div>
+  </div>
+
+  <div class="rgroup">
+    <h4>Ứng dụng — cài ngay hôm nay</h4>
+    <div class="rgrid">
+      <div class="ri"><div class="ri-name">Anki</div><div class="ri-type">Từ vựng · SRS · Miễn phí</div><div class="ri-desc">Miễn phí Android/Desktop. Deck đề xuất: Oxford 3000 hoặc tự tạo. Review mỗi sáng trước khi làm gì khác.</div></div>
+      <div class="ri"><div class="ri-name">ELSA Speak</div><div class="ri-type">Phát âm · AI feedback</div><div class="ri-desc">AI chấm phát âm realtime — chỉ ra chính xác âm nào sai. Hiệu quả nhất trên thị trường hiện tại cho phát âm.</div></div>
+      <div class="ri"><div class="ri-name">Sounds Right</div><div class="ri-type">IPA · Cambridge · Miễn phí</div><div class="ri-desc">Nghe từng âm IPA bằng giọng người thật (Cambridge). Bắt buộc trong 5 ngày đầu luyện phát âm.</div></div>
+      <div class="ri"><div class="ri-name">iTalki</div><div class="ri-type">Tutor · Hội thoại</div><div class="ri-desc">Tìm community tutor $10–15/giờ. Language exchange miễn phí. Bắt đầu từ ngày 31 — không được trì hoãn.</div></div>
+      <div class="ri"><div class="ri-name">Cambly</div><div class="ri-type">Bản ngữ · 24/7</div><div class="ri-desc">Gọi video với người Mỹ/Anh bất kỳ lúc nào, không cần đặt lịch. Đắt hơn iTalki nhưng tiện hơn.</div></div>
+      <div class="ri"><div class="ri-name">Readlang</div><div class="ri-type">Đọc · Tra từ thông minh</div><div class="ri-desc">Extension Chrome — click vào từ để dịch và tự động tạo flashcard Anki. Tốt nhất để đọc web tiếng Anh.</div></div>
+    </div>
+  </div>
+
+  <div class="rgroup">
+    <h4>YouTube — xem hàng ngày</h4>
+    <div class="rgrid">
+      <div class="ri"><div class="ri-name">Rachel's English</div><div class="ri-type">Phát âm · Connected Speech</div><div class="ri-desc">Giải thích chi tiết nhất về phát âm Mỹ, connected speech, reduction. Bắt đầu từ series "American English Pronunciation".</div></div>
+      <div class="ri"><div class="ri-name">English with Lucy</div><div class="ri-type">Học toàn diện · Giọng Anh</div><div class="ri-desc">Từ vựng, ngữ pháp, phát âm theo chủ đề. Giọng Anh rõ, dễ nghe. Tốt cho tất cả giai đoạn.</div></div>
+      <div class="ri"><div class="ri-name">VOA Learning English</div><div class="ri-type">Nghe · Tin tức chậm</div><div class="ri-desc">Tin tức thật nói chậm hơn. Có sub. Lý tưởng để nghe tin tức tiếng Anh khi còn mới.</div></div>
+      <div class="ri"><div class="ri-name">TED-Ed</div><div class="ri-type">Nghe · Giáo dục</div><div class="ri-desc">Animation ngắn 5 phút về mọi chủ đề. Giọng rõ, chuẩn, tốc độ vừa phải. Tốt nhất cho giai đoạn 2.</div></div>
+      <div class="ri"><div class="ri-name">Jimmy Fallon / Tonight Show</div><div class="ri-type">Intonation · Humor</div><div class="ri-desc">Học intonation tự nhiên của người Mỹ, slang, pop culture, cách làm người nghe vui. Giai đoạn 3–4.</div></div>
+      <div class="ri"><div class="ri-name">English with Greg</div><div class="ri-type">Connected Speech</div><div class="ri-desc">Chuyên về reduction và connected speech. Giải thích tại sao người Mỹ nghe khó hiểu — và cách luyện.</div></div>
+    </div>
+  </div>
+
+  <div class="rgroup">
+    <h4>Podcast — nghe khi di chuyển</h4>
+    <div class="rgrid">
+      <div class="ri"><div class="ri-name">ESL Pod</div><div class="ri-type">Giai đoạn 1 · Chậm rõ</div><div class="ri-desc">Giải thích tình huống, từ vựng, câu mẫu. Nói chậm. Dành cho người mới hoàn toàn.</div></div>
+      <div class="ri"><div class="ri-name">BBC 6 Minute English</div><div class="ri-type">Giai đoạn 1–2 · Tin tức</div><div class="ri-desc">Đúng 6 phút, chủ đề thú vị, giọng Anh chuẩn. Transcript miễn phí trên website. Rất đều chất lượng.</div></div>
+      <div class="ri"><div class="ri-name">The Daily (NYT)</div><div class="ri-type">Giai đoạn 3–4 · Tốc độ thật</div><div class="ri-desc">Tin tức Mỹ, tốc độ người bản ngữ thật. 20–30 phút/tập. Từ vựng tin tức, thời sự. Benchmark nghe tốt.</div></div>
+      <div class="ri"><div class="ri-name">How I Built This</div><div class="ri-type">Giai đoạn 3–4 · Business</div><div class="ri-desc">Phỏng vấn doanh nhân kể chuyện xây dựng công ty. Từ vựng kinh doanh, storytelling tự nhiên.</div></div>
+    </div>
+  </div>
+
+  <div class="rgroup">
+    <h4>Series & Phim — shadowing và nghe thụ động</h4>
+    <div class="rgrid">
+      <div class="ri"><div class="ri-name">Peppa Pig</div><div class="ri-type">Giai đoạn 1 · Từ vựng cơ bản</div><div class="ri-desc">Đừng xấu hổ — tiếng Anh rõ ràng, chuẩn, từ vựng thiết yếu. Được các trường ngôn ngữ recommend cho người mới.</div></div>
+      <div class="ri"><div class="ri-name">Friends</div><div class="ri-type">Giai đoạn 2–3 · Đời thường</div><div class="ri-desc">Cổ điển nhất. Tiếng Anh Mỹ chuẩn, tốc độ vừa phải, chủ đề đời thường. 10 season là kho tài nguyên vô tận.</div></div>
+      <div class="ri"><div class="ri-name">Modern Family</div><div class="ri-type">Giai đoạn 2–3 · Gia đình</div><div class="ri-desc">Tiếng Anh hiện đại hơn Friends, nhiều slang mới. Các nhân vật nói tốc độ tự nhiên.</div></div>
+      <div class="ri"><div class="ri-name">The Office (US)</div><div class="ri-type">Giai đoạn 3–4 · Văn phòng</div><div class="ri-desc">Tiếng Anh văn phòng, hài, nhiều sarcasm và humor kiểu Mỹ. Học tiếng Anh công việc tốt nhất qua series.</div></div>
+      <div class="ri"><div class="ri-name">Ted Lasso</div><div class="ri-type">Giai đoạn 4 · Accent Anh/Mỹ</div><div class="ri-desc">Cả tiếng Anh Mỹ và Anh. Warm, motivating, nhiều idioms. Giúp nghe quen cả 2 accent phổ biến nhất.</div></div>
+    </div>
+  </div>
+
+  <div class="rgroup">
+    <h4>Trang web đọc — bookmark ngay</h4>
+    <div class="rgrid">
+      <div class="ri"><div class="ri-name">BBC Learning English</div><div class="ri-type">learnenglish.britishcouncil.org</div><div class="ri-desc">Bài đọc có graded (A1–C1), nghe kèm audio, giải thích từ vựng. Tốt nhất cho giai đoạn 1–2.</div></div>
+      <div class="ri"><div class="ri-name">BBC News Simple</div><div class="ri-type">bbc.com/news</div><div class="ri-desc">Khi đã đủ trình (giai đoạn 3+): đọc tin tức thật BBC. Section Technology và Science thường dễ đọc hơn Politics.</div></div>
+      <div class="ri"><div class="ri-name">CNN Underscored</div><div class="ri-type">cnn.com/cnn-underscored</div><div class="ri-desc">Review sản phẩm, lifestyle — tiếng Anh tự nhiên, không quá formal. Từ vựng tiêu dùng, đời thường.</div></div>
+      <div class="ri"><div class="ri-name">Oxford Learner's Dictionary</div><div class="ri-type">oxfordlearnersdictionaries.com</div><div class="ri-desc">Từ điển tốt nhất cho người học: có IPA, audio, ví dụ câu thật, Oxford 3000 list miễn phí tại đây.</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<footer>
+  <p style="color:#435a6e; margin-bottom:8px">100 Ngày Xóa Mù Tiếng Anh · Từ Zero đến B2</p>
+  <p style="color:#263545; font-size:14px">"The secret of getting ahead is getting started." — Mark Twain</p>
+  <p style="color:#1a2530; margin-top:8px; font-size:11px">Bắt đầu ngay hôm nay · Ngày 1 của 100 ngày</p>
+</footer>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx = ['overview','phase1','phase2','phase3','phase4','daily','resources'].indexOf(id);
+  document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+  window.scrollTo({ top: document.querySelector('nav').offsetTop - 10, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
